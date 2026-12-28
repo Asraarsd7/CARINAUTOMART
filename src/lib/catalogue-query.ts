@@ -1,3 +1,4 @@
+import { isBuyable } from "./pricing";
 import { search, toSearchEntry } from "./search";
 import type { Catalogue, Fitment, Product, Vehicle } from "./types";
 
@@ -43,8 +44,6 @@ export const fitmentYears = (f: Fitment) =>
 
 // ── Filtering ───────────────────────────────────────────────────────────────
 
-const canBuy = (p: Product) => p.price !== null && p.availability === "in_stock" && (p.stock === null || p.stock > 0);
-
 function sortProducts(list: Product[], sort: Sort): Product[] {
   const byName = (a: Product, b: Product) => a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true });
   const byPrice = (dir: 1 | -1) => (a: Product, b: Product) => {
@@ -56,7 +55,7 @@ function sortProducts(list: Product[], sort: Sort): Product[] {
   if (sort === "price-asc") return out.sort(byPrice(1));
   if (sort === "price-desc") return out.sort(byPrice(-1));
   // Featured: hand-picked first, then things you can buy, then those with a photo.
-  const rank = (p: Product) => (p.featured ? p.featured : 1000) + (canBuy(p) ? 0 : 2000) + (p.images.length ? 0 : 4000);
+  const rank = (p: Product) => (p.featured ? p.featured : 1000) + (isBuyable(p) ? 0 : 2000) + (p.images.length ? 0 : 4000);
   return out.sort((a, b) => rank(a) - rank(b));
 }
 
@@ -65,7 +64,7 @@ export function filterProducts(cat: Catalogue, query: Query): Product[] {
   if (query.category) list = list.filter((p) => p.category === query.category);
   if (query.vehicle) list = list.filter((p) => fitStatus(p, query.vehicle!).fit !== "no");
   if (query.brand?.length) list = list.filter((p) => p.brand && query.brand!.includes(p.brand));
-  if (query.buyable) list = list.filter(canBuy);
+  if (query.buyable) list = list.filter(isBuyable);
   if (query.min !== undefined) list = list.filter((p) => p.price !== null && p.price >= query.min!);
   if (query.max !== undefined) list = list.filter((p) => p.price !== null && p.price <= query.max!);
   for (const [name, values] of Object.entries(query.facets ?? {})) {
@@ -138,8 +137,8 @@ export function relatedProducts(cat: Catalogue, p: Product, limit = 4): Product[
     // Car-specific: what else is listed for the same car.
     const same = pool.filter((o) => o.fitments.some((f) => p.fitments.some((g) => f.make === g.make && f.model === g.model)));
     if (same.length) return same.slice(0, limit);
-    return pool.filter((o) => o.category === p.category && canBuy(o)).slice(0, limit);
+    return pool.filter((o) => o.category === p.category && isBuyable(o)).slice(0, limit);
   }
-  return pool.filter((o) => o.category === p.category).map((o) => ({ o, s: shared(o) + near(o) + (canBuy(o) ? 1 : 0) }))
+  return pool.filter((o) => o.category === p.category).map((o) => ({ o, s: shared(o) + near(o) + (isBuyable(o) ? 1 : 0) }))
     .sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.o);
 }

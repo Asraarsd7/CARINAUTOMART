@@ -90,7 +90,7 @@
   .plate-text { @apply narrow font-bold; letter-spacing: 0.035em; }
 
   /* A ruled sheet, like a page from a parts catalogue. */
-  .sheet { @apply overflow-hidden border-t border-l border-line; }
+  .sheet { @apply overflow-hidden border border-line; }
   .sheet > ul { @apply -mr-px -mb-px grid; }
   .sheet > ul > li { @apply relative flex flex-col border-r border-b border-line bg-white; }
 

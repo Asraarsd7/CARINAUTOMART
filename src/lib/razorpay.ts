@@ -25,6 +25,7 @@ export const createRazorpayOrder = (rupees: number, receipt: string) =>
   call<{ id: string; amount: number }>("/orders", { method: "POST", body: { amount: rupees * 100, currency: "INR", receipt } });
 
 export const fetchPayment = (id: string) => call<RazorpayPayment>(`/payments/${encodeURIComponent(id)}`);
+export const fetchOrderPayments = (orderId: string) => call<{ items: RazorpayPayment[] }>(`/orders/${encodeURIComponent(orderId)}/payments`);
 export const capturePayment = (id: string, amount: number) => call<RazorpayPayment>(`/payments/${encodeURIComponent(id)}/capture`, { method: "POST", body: { amount, currency: "INR" } });
 
 export function validSignature(secret: string, payload: string, signature: string): boolean {

@@ -1190,9 +1190,9 @@
    "images": [
     {
      "src": "/media/catalogue/azdome-m200-1.webp",
-     "width": 1080,
-     "height": 569,
-     "kind": "scene",
+     "width": 1072,
+     "height": 561,
+     "kind": "cutout",
      "alt": "AZDOME M200 front dash cam held between two fingers to show its size"
     },
     {
@@ -1383,7 +1383,7 @@
      "src": "/media/catalogue/azdome-m550-pro-3ch-3.webp",
      "width": 1080,
      "height": 968,
-     "kind": "scene",
+     "kind": "cutout",
      "alt": "M550 Pro-3CH 4K front, 1080P cabin and 2.5K rear recording views"
     }
    ],
@@ -1457,9 +1457,9 @@
    "images": [
     {
      "src": "/media/catalogue/blaupunkt-180-watts-led-12x-pro-hp-1.webp",
-     "width": 1080,
+     "width": 992,
      "height": 1043,
-     "kind": "scene",
+     "kind": "cutout",
      "alt": "Blaupunkt 12X PRO HP H4/H19 retail box with a pair of LED bulbs and CANBUS drivers"
     },
     {
@@ -2049,9 +2049,9 @@
     },
     {
      "src": "/media/catalogue/blaupunkt-led-9x-pro-6000k-3.webp",
-     "width": 1080,
-     "height": 1536,
-     "kind": "scene",
+     "width": 1024,
+     "height": 1390,
+     "kind": "cutout",
      "alt": "Cover card of the Blaupunkt LED 9X PRO 6000K leaflet with the pair of bulbs and the headline figures"
     },
     {
@@ -2210,7 +2210,7 @@
      "src": "/media/catalogue/blaupunkt-series-900-9-inch-2.webp",
      "width": 1080,
      "height": 730,
-     "kind": "scene",
+     "kind": "cutout",
      "alt": "Blaupunkt Series 900 head unit with its home screen on"
     },
     {
@@ -2453,9 +2453,9 @@
    "images": [
     {
      "src": "/media/catalogue/blaupunkt-tyre-inflator-tif-30-da-12v-1.webp",
-     "width": 500,
+     "width": 260,
      "height": 300,
-     "kind": "scene",
+     "kind": "cutout",
      "alt": "Blaupunkt TIF 30 DA twin-cylinder tyre inflator with digital gauge, three-quarter view"
     },
     {
@@ -8820,9 +8820,9 @@
    "images": [
     {
      "src": "/media/catalogue/cp-plus-carkam-cp-f83c-1.webp",
-     "width": 1080,
-     "height": 986,
-     "kind": "scene",
+     "width": 1078,
+     "height": 980,
+     "kind": "cutout",
      "alt": "CP PLUS CP-F83C front unit with the rear and cabin cameras"
     },
     {
@@ -8834,9 +8834,9 @@
     },
     {
      "src": "/media/catalogue/cp-plus-carkam-cp-f83c-3.webp",
-     "width": 800,
-     "height": 674,
-     "kind": "scene",
+     "width": 708,
+     "height": 658,
+     "kind": "cutout",
      "alt": "CP PLUS CP-F83C front camera seen from an angle"
     },
     {
@@ -9033,8 +9033,8 @@
     {
      "src": "/media/catalogue/h27b-2.webp",
      "width": 1080,
-     "height": 1080,
-     "kind": "scene",
+     "height": 1049,
+     "kind": "cutout",
      "alt": "CP PLUS's own feature card for the CP-H27B"
     },
     {
@@ -10220,8 +10220,8 @@
     {
      "src": "/media/catalogue/jcbl-x2-3.webp",
      "width": 1080,
-     "height": 1080,
-     "kind": "scene",
+     "height": 1032,
+     "kind": "cutout",
      "alt": "The 3.2-inch IPS screen"
     }
    ],
@@ -10705,9 +10705,9 @@
    "images": [
     {
      "src": "/media/catalogue/philips-car-jump-starter-js3210-1.webp",
-     "width": 1080,
-     "height": 608,
-     "kind": "scene",
+     "width": 996,
+     "height": 374,
+     "kind": "cutout",
      "alt": "Philips JS3210 jump starter, black unit with red and black clamps on white"
     },
     {
@@ -10787,16 +10787,16 @@
    "images": [
     {
      "src": "/media/catalogue/philips-headlight-bulbs-1.webp",
-     "width": 1080,
+     "width": 800,
      "height": 1080,
-     "kind": "scene",
+     "kind": "cutout",
      "alt": "Philips RacingVision GT200 H4 blister pack"
     },
     {
      "src": "/media/catalogue/philips-headlight-bulbs-2.webp",
-     "width": 1080,
-     "height": 1080,
-     "kind": "scene",
+     "width": 1014,
+     "height": 1015,
+     "kind": "cutout",
      "alt": "Philips RacingVision GT200 H4 pack with bulb"
     },
     {
@@ -10889,8 +10889,8 @@
     {
      "src": "/media/catalogue/philips-x-tremevision-pro150-3.webp",
      "width": 1080,
-     "height": 1080,
-     "kind": "scene",
+     "height": 720,
+     "kind": "cutout",
      "alt": "Car on a night road with Pro150 headlights"
     }
    ],
@@ -12127,8 +12127,8 @@
     {
      "src": "/media/catalogue/viofo-a329s-3ch-5.webp",
      "width": 1080,
-     "height": 1350,
-     "kind": "scene",
+     "height": 1208,
+     "kind": "cutout",
      "alt": "VIOFO A329S 3CH with an external SSD and microSD, and the recording time each size gives"
     }
    ],

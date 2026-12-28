@@ -71,21 +71,27 @@ function readPage(slug) {
 const assetName = (url) => path.basename(url).replace(/-\d{2,4}-[0-9a-f]{8}\.webp$/, "").replace(/-[0-9a-f]{8}\.webp$/, "");
 
 const imageCache = new Map();
-async function processImage(src, asset) {
-  if (imageCache.has(asset)) return imageCache.get(asset);
+function processImage(src, asset) {
+  if (!imageCache.has(asset)) imageCache.set(asset, convertImage(src, asset));
+  return imageCache.get(asset);
+}
+async function convertImage(src, asset) {
   // Transparent artwork is flattened to white so every cut-out behaves alike.
-  const flat = await sharp(src).flatten({ background: "#ffffff" }).png().toBuffer();
-  const { data, info } = await sharp(flat).raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(src).flatten({ background: "#ffffff" }).raw().toBuffer({ resolveWithObject: true });
+  const flat = () => sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
   const px = (x, y) => { const i = (y * info.width + x) * info.channels; return Math.min(data[i], data[i + 1], data[i + 2]); };
   const w = info.width - 1, h = info.height - 1;
-  const cutout = [[0, 0], [w, 0], [0, h], [w, h], [w >> 1, 0], [0, h >> 1], [w, h >> 1]].every(([x, y]) => px(x, y) >= 243);
-  let img = sharp(flat);
+  const white = (points) => points.filter(([x, y]) => px(x, y) >= 238).length / points.length;
+  const corners = white([[2, 2], [w - 2, 2], [2, h - 2], [w - 2, h - 2]]);
+  const edges = white(Array.from({ length: 101 }, (_, i) => [[(w * i / 100) | 0, 1], [(w * i / 100) | 0, h - 1], [1, (h * i / 100) | 0], [w - 1, (h * i / 100) | 0]]).flat());
+  // A product on white may still touch an edge, so most of the border is enough.
+  const cutout = (corners === 1 && edges > 0.6) || (corners >= 0.75 && edges > 0.8);
+  let img = flat();
   // Cut-outs arrive with wildly different padding; trimming evens out their visual size.
-  if (cutout) img = sharp(await img.trim({ background: "#ffffff", threshold: 12 }).png().toBuffer());
+  if (cutout) img = img.trim({ background: "#ffffff", threshold: 12 });
   const out = await img.webp({ quality: 88, effort: 4 }).toBuffer({ resolveWithObject: true });
   fs.writeFileSync(path.join(mediaOut, `${asset}.webp`), out.data);
   const result = { src: `/media/catalogue/${asset}.webp`, width: out.info.width, height: out.info.height, kind: cutout ? "cutout" : "scene", sourceWidth: info.width };
-  imageCache.set(asset, result);
   return result;
 }
 
@@ -165,6 +171,7 @@ for (const r of records) {
   // Photos: share.jpg is the old site's social card, not a product photo.
   const captions = [...text.split(` ${type} ${r.name.split(" (")[0]}`)[0].matchAll(/Photo (\d+): (.*?)(?= Photo \d+: |$)/g)].map((m) => m[2]);
   const images = [];
+  await Promise.all(r.image_source_urls.map((url, i) => /share\.jpg$/.test(url) ? null : processImage(path.join(exportDir, r.image_files[i]), assetName(url))));
   for (const [i, url] of r.image_source_urls.entries()) {
     if (/share\.jpg$/.test(url)) continue;
     const asset = assetName(url);

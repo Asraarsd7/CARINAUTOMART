@@ -24,7 +24,7 @@ const maps = (query: string, placeId?: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}${placeId ? `&query_place_id=${placeId}` : ""}`;
 
 export const defaultSite: SiteContent = {
-  announcement: "Free delivery across Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, Kerala and Puducherry",
+  announcement: "Free delivery on every order, across South India",
   phone: "9676867570",
   whatsapp: "9381367570",
   email: "support@carinautomart.com",

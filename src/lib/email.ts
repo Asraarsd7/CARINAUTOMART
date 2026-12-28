@@ -43,3 +43,10 @@ export async function sendOrderEmails(order: Order) {
     notifyShop(`New order ${order.number}, ${inr(order.total)}`, [["Items", lines.join("\n")], ["Customer", order.customerName], ["Phone", order.phone], ["Email", order.email], ["Address", address], ["Car", order.vehicle]], order.email),
   ]);
 }
+
+export const sendShippedEmail = (order: Order) =>
+  sendEmail(order.email, `Your order ${order.number} is on its way`,
+    `<p>Hello ${escape(order.customerName)},</p><p>Your order <b>${order.number}</b> has left our shop${order.courier ? ` with ${escape(order.courier)}` : ""}.</p>
+     ${order.trackingNumber ? `<p>Tracking number: <b>${escape(order.trackingNumber)}</b></p>` : ""}
+     <p><a href="${escape(order.trackingUrl ?? `${env.siteUrl}/track-order?order=${order.number}`)}">Track your parcel</a></p>
+     <p><b>Please record a video while you open the parcel.</b> We need it for any claim that something is damaged, missing or wrong, and you have 48 hours from delivery to tell us.</p>`);
