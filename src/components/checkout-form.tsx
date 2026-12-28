@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart, useMounted, useVehicle, vehicleLabel } from "@/lib/client-store";
 import { formatPhone, inr } from "@/lib/format";
 import { canDeliver, DELIVERY_STATES, deliveryEstimate, isPincode, stateForPincode, type DeliveryState } from "@/lib/pincode";
+import { useFocusError } from "@/lib/use-focus-error";
 import { useQuote } from "@/lib/use-quote";
 import { waLink } from "@/lib/whatsapp";
 import { Field } from "./form-field";
@@ -35,6 +36,7 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
   const [pin, setPin] = useState("");
   const [state, setState] = useState<string>("");
   const [result, setResult] = useState<Result | null>(null);
+  useFocusError(form, fields);
   useEffect(() => { if (result) { done.current?.focus(); window.scrollTo({ top: 0 }); } }, [result]);
 
   if (!mounted) return <div className="min-h-96" />;
@@ -57,7 +59,7 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
       const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, items: lines, expectedTotal: quote.total }) });
       const data = await res.json();
       if (!res.ok) {
-        if (data.fields) { setFields(data.fields); setTimeout(() => form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus()); }
+        if (data.fields) setFields(data.fields);
         if (data.quote) replace(data.quote.lines.map((l: { slug: string; quantity: number }) => ({ slug: l.slug, quantity: l.quantity })));
         throw new Error(data.error);
       }
@@ -86,7 +88,8 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
     }
   }
 
-  const pinError = fields.pincode ?? (isPincode(pin) && !canDeliver(pin) ? "We do not deliver to this PIN code. We cover the southern states only." : undefined);
+  // Once the PIN is complete it is judged here, so an older server message never lingers.
+  const pinError = isPincode(pin) ? (canDeliver(pin) ? undefined : "We do not deliver to this PIN code. We cover the southern states only.") : fields.pincode;
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-16">
       <div className="grid gap-10">

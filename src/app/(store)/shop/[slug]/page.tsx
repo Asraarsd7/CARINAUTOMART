@@ -27,7 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): P
   if (!hit) return {};
   const p = hit.product;
   const title = p.variant ? `${p.title} for ${p.variant}` : p.name;
-  return { title: title.length > 90 ? `${title.slice(0, 87)}…` : title, description: p.description, alternates: { canonical: `/shop/${p.slug}` }, openGraph: { title, description: p.description, ...(p.images[0] && { images: [{ url: p.images[0].src, width: p.images[0].width, height: p.images[0].height, alt: p.images[0].alt }] }) } };
+  // Some listings have no description of their own: state only what the listing does say.
+  const description = p.description || `${[title, p.type].filter(Boolean).join(". ")}. ${isBuyable(p) ? "In stock, with free delivery across South India." : "Ask Car In Automart for today's price."}`;
+  return { title: title.length > 90 ? `${title.slice(0, 87)}…` : title, description, alternates: { canonical: `/shop/${p.slug}` }, openGraph: { title, description, ...(p.images[0] && { images: [{ url: p.images[0].src, width: p.images[0].width, height: p.images[0].height, alt: p.images[0].alt }] }) } };
 }
 
 export default async function ProductPage({ params }: PageProps<"/shop/[slug]">) {
@@ -62,7 +64,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
           <p className="mt-1.5 text-sm text-steel">
             {buyable ? <>In stock. GST and delivery included.</> : p.availability === "in_store" ? "Sold and fitted in store, not online." : p.availability === "out_of_stock" || p.stock === 0 ? "Out of stock online. Ask us when it is due." : "Tell us your car and we reply with the price and stock."}
           </p>
-          <p className="mt-5">{p.description}</p>
+          {p.description && <p className="mt-5">{p.description}</p>}
           {chips.length > 0 && <ul className="mt-5 grid grid-cols-2 border-t border-line text-sm font-semibold">{chips.map((h) => <li key={h} className="border-b border-line py-2.5 pr-3">{h}</li>)}</ul>}
           {p.fitments.length > 0 && <FitCheck fitments={p.fitments} />}
 

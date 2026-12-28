@@ -12,7 +12,7 @@ import { AWARD, LEGAL } from "@/data/site";
 import photos from "@/data/site-photos.json";
 import { getCatalogue } from "@/lib/catalogue";
 import { filterProducts, vehicleIndex } from "@/lib/catalogue-query";
-import { inr } from "@/lib/format";
+import { inr, plural } from "@/lib/format";
 import { clock } from "@/lib/hours";
 import { getSite } from "@/lib/site";
 import type { Product } from "@/lib/types";
@@ -110,7 +110,7 @@ export default async function Home() {
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:gap-x-8 lg:gap-y-3">
             {index.map((m) => (
-              <li key={m.make}><Link href={`/fit?make=${encodeURIComponent(m.make)}`} className="wide inline-flex min-h-11 items-start text-xl decoration-[3px] underline-offset-[6px] hover:underline lg:text-2xl">{m.make}<sup className="num mt-1 ml-1 text-xs font-semibold tracking-normal text-steel" aria-label={`${m.models.length} models`}>{m.models.length}</sup></Link></li>
+              <li key={m.make}><Link href={`/fit?make=${encodeURIComponent(m.make)}`} className="wide inline-flex min-h-11 items-start text-xl decoration-[3px] underline-offset-[6px] hover:underline lg:text-2xl">{m.make}<sup className="num mt-1 ml-1 text-xs font-semibold tracking-normal text-steel" aria-label={plural(m.models.length, "model")}>{m.models.length}</sup></Link></li>
             ))}
           </ul>
         </div>

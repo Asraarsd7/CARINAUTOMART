@@ -1,7 +1,6 @@
 "use server";
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import sharp from "sharp";
 import type { z } from "zod";
 import { brandSchema, categorySchema, enquiryUpdateSchema, newSlug, orderSchema, productSchema, quickEditSchema, siteSections, type SiteSection } from "@/lib/admin-schemas";
 import { endSession, requireAdmin, startSession } from "@/lib/auth";
@@ -108,6 +107,7 @@ export async function uploadImage(form: FormData): Promise<{ image: ProductImage
   if (!(file instanceof File) || !file.size) return { error: "Choose a photo." };
   if (file.size > 4_000_000) return { error: "That photo is larger than 4 MB." };
   try {
+    const sharp = (await import("sharp")).default;
     const input = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 50_000_000 });
     const { format } = await input.metadata();
     if (!format || !["jpeg", "png", "webp", "heif", "avif"].includes(format)) return { error: "Use a JPG, PNG or WebP photo." };

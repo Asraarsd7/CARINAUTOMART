@@ -24,7 +24,7 @@ export function SearchPanel({ onClose, popular }: { onClose: () => void; popular
     <div className="flex h-full max-h-[inherit] flex-col">
       <form role="search" className="flex shrink-0 items-center border-b border-line pl-5" onSubmit={(e) => { e.preventDefault(); if (q.trim()) { onClose(); router.push(all); } }}>
         <SearchIcon className="shrink-0 text-steel" />
-        <input autoFocus type="search" enterKeyHint="search" aria-label="Search products, brands or your car" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Product, brand or car" autoComplete="off"
+        <input autoFocus type="search" enterKeyHint="search" aria-label="Search products, brands or your car" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); onClose(); } }} placeholder="Product, brand or car" autoComplete="off"
           className="h-16 min-w-0 grow bg-transparent px-4 text-lg placeholder:text-steel focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
         <button type="button" onClick={onClose} className="grid size-16 shrink-0 place-items-center" aria-label="Close search"><CloseIcon /></button>
       </form>

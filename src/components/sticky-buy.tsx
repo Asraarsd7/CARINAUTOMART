@@ -11,7 +11,8 @@ export function StickyBuy({ slug, name, price }: { slug: string; name: string; p
   useEffect(() => {
     const target = document.getElementById("buy");
     if (!target) return;
-    const seen = new IntersectionObserver(([e]) => setShow(!e.isIntersecting && e.boundingClientRect.top < 0));
+    // The region reaches far below the screen, so only a button above it counts as gone, even after a jump.
+    const seen = new IntersectionObserver(([e]) => setShow(!e.isIntersecting), { rootMargin: "0px 0px 100000px 0px" });
     seen.observe(target);
     return () => seen.disconnect();
   }, []);

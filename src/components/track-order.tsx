@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { formatDate, inr } from "@/lib/format";
 import type { TrackedOrder } from "@/lib/orders";
+import { useFocusError } from "@/lib/use-focus-error";
 import { waLink } from "@/lib/whatsapp";
 import { Field } from "./form-field";
 
@@ -13,6 +14,8 @@ export function TrackOrder({ initial, whatsapp }: { initial: string; whatsapp: s
   const [error, setError] = useState<string | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  useFocusError(form, fields);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.currentTarget));
@@ -27,7 +30,7 @@ export function TrackOrder({ initial, whatsapp }: { initial: string; whatsapp: s
   const at = order ? STEPS.findIndex(([s]) => s === order.status) : -1;
   return (
     <div className="grid gap-12 lg:grid-cols-[24rem_1fr] lg:gap-20">
-      <form onSubmit={submit} noValidate className="grid content-start gap-5">
+      <form ref={form} onSubmit={submit} noValidate className="grid content-start gap-5">
         <Field label="Order number" name="number" required defaultValue={initial} placeholder="CIA-" autoCapitalize="characters" error={fields.number} />
         <Field label="Mobile number" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={fields.phone} />
         {error && <p role="alert" className="text-sm font-semibold text-red">{error}</p>}

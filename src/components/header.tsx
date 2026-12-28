@@ -27,9 +27,9 @@ export async function Header() {
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <div className="wrap flex h-[4.25rem] items-center gap-3 lg:h-20 lg:gap-8">
+        <div className="wrap flex h-[4.25rem] items-center gap-2 min-[350px]:gap-3 lg:h-20 lg:gap-8">
           <Link href="/" className="-ml-1 shrink-0" aria-label="Car In Automart, home">
-            <Image src={photos.logo.src} width={photos.logo.width} height={photos.logo.height} alt="Car In Automart" sizes="190px" preload className="h-11 w-auto lg:h-[3.25rem]" />
+            <Image src={photos.logo.src} width={photos.logo.width} height={photos.logo.height} alt="Car In Automart" sizes="190px" preload className="h-9 w-auto min-[350px]:h-11 lg:h-[3.25rem]" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-semibold lg:flex xl:gap-8">
             <div className="group relative">

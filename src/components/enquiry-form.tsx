@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { useMounted, useVehicle, vehicleLabel } from "@/lib/client-store";
 import type { EnquiryKind } from "@/lib/types";
+import { useFocusError } from "@/lib/use-focus-error";
 import { Dialog } from "./dialog";
 import { Area, Field } from "./form-field";
 
@@ -14,6 +15,7 @@ export function EnquiryForm({ kind, subject, subjects, submitLabel = "Send", mes
   const form = useRef<HTMLFormElement>(null);
   const { vehicle } = useVehicle();
   const mounted = useMounted();
+  useFocusError(form, fields);
 
   if (state === "sent") return <div role="status" className="rounded-md bg-signal p-6"><p className="wide-sm text-lg">We have your message.</p><p className="mt-2 text-sm">{onSent ?? "We call or message you on the number you gave. For a faster answer, send us a WhatsApp too."}</p></div>;
 
@@ -28,7 +30,6 @@ export function EnquiryForm({ kind, subject, subjects, submitLabel = "Send", mes
       if (res.ok) return setState("sent");
       setError(data.error ?? "Something went wrong. Please try WhatsApp or call us.");
       setFields(data.fields ?? {});
-      setTimeout(() => form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus());
     } catch {
       setError("You seem to be offline. Check your connection and try again.");
     }

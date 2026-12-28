@@ -23,7 +23,7 @@ export const breadcrumbJsonLd = (trail: { name: string; href: string }[]) => ({
 });
 
 export const productJsonLd = (p: Product) => ({
-  "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.description, url: abs(`/shop/${p.slug}`),
+  "@context": "https://schema.org", "@type": "Product", name: p.name, ...(p.description && { description: p.description }), url: abs(`/shop/${p.slug}`),
   ...(p.images.length && { image: p.images.map((i) => abs(i.src)) }), ...(p.brand && { brand: { "@type": "Brand", name: p.brand } }), ...(p.sku && { sku: p.sku }),
   ...(p.specs.length && { additionalProperty: p.specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })) }),
   ...(p.price && p.availability !== "enquire" && p.availability !== "in_store" && {

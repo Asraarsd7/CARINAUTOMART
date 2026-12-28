@@ -1,6 +1,7 @@
 "use client";
-import { createContext, startTransition, useActionState, useContext, useId } from "react";
+import { createContext, startTransition, useActionState, useContext, useId, useRef } from "react";
 import type { ActionState } from "@/app/admin/actions";
+import { useFocusError } from "@/lib/use-focus-error";
 import { Area, Field } from "../form-field";
 
 type Ctx = { state: ActionState; pending: boolean };
@@ -9,9 +10,11 @@ const FormState = createContext<Ctx>({ state: null, pending: false });
 /** Submits to a server action without React's automatic reset, so a rejected form keeps what was typed. */
 export function ActionForm({ action, children, className, confirm }: { action: (prev: ActionState, form: FormData) => Promise<ActionState>; children: React.ReactNode; className?: string; confirm?: string }) {
   const [state, dispatch, pending] = useActionState(action, null);
+  const form = useRef<HTMLFormElement>(null);
+  useFocusError(form, state?.fields);
   return (
     <FormState value={{ state, pending }}>
-      <form className={className} noValidate onSubmit={(e) => {
+      <form ref={form} className={className} noValidate onSubmit={(e) => {
         e.preventDefault();
         if (pending || (confirm && !window.confirm(confirm))) return;
         const data = new FormData(e.currentTarget);

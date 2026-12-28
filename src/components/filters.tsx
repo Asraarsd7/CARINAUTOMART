@@ -1,6 +1,6 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { SORTS, type FacetGroup, type Sort } from "@/lib/catalogue-query";
 import { plural } from "@/lib/format";
 import { Dialog } from "./dialog";
@@ -9,13 +9,16 @@ import { CloseIcon, FilterIcon } from "./icons";
 const keyFor = (group: string) => (group === "Brand" ? "brand" : `f.${group}`);
 
 function useFilters() {
-  const router = useRouter(), path = usePathname(), sp = useSearchParams();
+  const router = useRouter(), path = usePathname(), params = useSearchParams();
   const [pending, start] = useTransition();
+  // Ticks show at once; the list catches up when the server answers.
+  const [query, setQuery] = useOptimistic(params.toString());
+  const sp = new URLSearchParams(query);
   const go = (edit: (p: URLSearchParams) => void) => {
     const next = new URLSearchParams(sp);
     edit(next);
     next.delete("page");
-    start(() => router.replace(next.size ? `${path}?${next}` : path, { scroll: false }));
+    start(() => { setQuery(next.toString()); router.replace(next.size ? `${path}?${next}` : path, { scroll: false }); });
   };
   const toggle = (key: string, value: string) => go((p) => {
     const now = p.getAll(key);

@@ -13,11 +13,12 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --trace off",
     "catalogue:import": "node scripts/catalogue/import-research.mjs",
     "db:migrate": "node scripts/db/migrate.mjs",
     "db:seed": "node scripts/db/seed.mjs",
-    "admin:hash": "node scripts/admin-hash.mjs"
+    "admin:hash": "node scripts/admin-hash.mjs",
+    "test:e2e:build": "node tests/support/build.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

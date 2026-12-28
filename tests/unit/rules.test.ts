@@ -67,7 +67,7 @@ describe("form rules", () => {
 
 describe("WhatsApp links", () => {
   it("encodes the message", () => {
-    const url = new URL(waLink("9381367570", cartMessage([{ name: "A & B", variant: "Creta", quantity: 2, price: 5, lineTotal: 10, available: 10, slug: "a", image: null }], "₹10")));
+    const url = new URL(waLink("9381367570", cartMessage([{ name: "A & B", variant: "Creta", quantity: 2 }], "₹10")));
     expect(url.origin + url.pathname).toBe("https://wa.me/919381367570");
     expect(url.searchParams.get("text")).toContain("A & B"); expect(url.searchParams.get("text")).toContain("₹10");
   });
