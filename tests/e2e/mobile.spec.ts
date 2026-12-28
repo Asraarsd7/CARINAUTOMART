@@ -47,3 +47,26 @@ test("menu, filter drawer and sticky buy bar", async ({ page }) => {
   await expect(async () => { await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.6)); await expect(bar).toBeVisible({ timeout: 500 }); }).toPass({ timeout: 8000 });
   await bar.tap(); await expect(page.getByRole("link", { name: "Cart, 1 item" })).toBeAttached();
 });
+
+test("no text is cut off at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const clipped: string[] = [];
+  for (const path of ["/", "/shop", "/category/infotainment", "/category/car-covers", "/shop/70mai-a510-dual-channel", "/fit", "/brands", "/services", "/contact", "/about", "/faqs", "/cart", "/returns", "/policies/terms"]) {
+    await page.goto(path);
+    clipped.push(...await page.evaluate((path) => {
+      const out: string[] = [];
+      for (const el of document.querySelectorAll<HTMLElement>("main :is(h1,h2,h3,h4,p,a,button,dt,dd,label), footer :is(h2,p,a)")) {
+        if (!el.textContent?.trim() || !el.checkVisibility() || el.closest(".sr-only") || getComputedStyle(el).textOverflow === "ellipsis") continue;
+        const range = document.createRange(); range.selectNodeContents(el);
+        const right = range.getBoundingClientRect().right;
+        for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) {
+          const x = getComputedStyle(box).overflowX;
+          if (x === "auto" || x === "scroll") break;
+          if ((x === "hidden" || x === "clip") && right > box.getBoundingClientRect().right) { out.push(`${path}: ${el.textContent.trim().slice(0, 50)}`); break; }
+        }
+      }
+      return out;
+    }, path));
+  }
+  expect(clipped).toEqual([]);
+});

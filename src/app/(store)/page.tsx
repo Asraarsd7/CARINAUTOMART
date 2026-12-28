@@ -70,13 +70,13 @@ export default async function Home() {
             const big = m.className.includes("row-span-2"), photo = lead?.images[0]?.kind === "scene", price = from(m.slug);
             return (
               <Link key={m.slug} href={`/category/${m.slug}`} className={`group relative isolate flex min-h-52 flex-col overflow-hidden rounded-sm sm:min-h-72 ${m.className} ${m.tone} ${photo ? "on-dark text-white" : ""}`}>
-                <div className={`absolute inset-0 -z-10 transition-transform duration-500 ease-out group-hover:scale-[1.03] ${big ? "top-[32%] mix-blend-multiply sm:top-[22%]" : photo ? "" : "top-[42%] mix-blend-multiply sm:top-[36%]"}`}>
-                  <ProductImage image={lead?.images[0]} alt="" sizes={big ? "(min-width:1024px) 46vw, 100vw" : photo ? "(min-width:1024px) 46vw, 100vw" : "(min-width:1024px) 23vw, 50vw"} inset={big ? "px-[9%] pb-[7%]" : "px-[13%] pb-[9%]"} className={photo ? "object-[50%_72%]" : ""} />
-                </div>
                 {photo && <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink/85 via-ink/40 to-transparent" />}
-                <div className="p-4 sm:p-6">
-                  <h3 className={`wide-sm ${big ? "text-2xl" : "text-lg sm:text-xl"}`}>{c.name}</h3>
+                <div className="p-3 pb-2 sm:p-6 sm:pb-2">
+                  <h3 className={`wide-sm ${big ? "text-2xl" : "text-[clamp(0.9rem,calc(6.5vw-0.4rem),1.125rem)] sm:text-xl"}`}>{c.name}</h3>
                   <p className="num mt-1 text-sm">{count(m.slug)} products{price ? `, from ${inr(price)}` : ""}</p>
+                </div>
+                <div className={`transition-transform duration-500 ease-out group-hover:scale-[1.03] ${photo ? "absolute inset-0 -z-20" : `relative -z-10 flex-1 mix-blend-multiply ${big ? "min-h-52" : "min-h-28"}`}`}>
+                  <ProductImage image={lead?.images[0]} alt="" sizes={big ? "(min-width:1024px) 46vw, 100vw" : photo ? "(min-width:1024px) 46vw, 100vw" : "(min-width:1024px) 23vw, 50vw"} inset={big ? "px-[9%] pt-1 pb-[5%]" : "px-[13%] pt-1 pb-[7%]"} className={photo ? "object-[50%_72%]" : ""} />
                 </div>
               </Link>
             );
