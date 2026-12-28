@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * Car In Automart design tokens.
+ * Colours come from the business itself: the graphite showroom front, the
+ * yellow of the sign and the red of its ribbon. One typeface, Archivo, does
+ * every job by changing width: wide for headings, normal for reading,
+ * narrow for number plates.
+ */
+@theme {
+  --color-*: initial;
+  --color-ink: #16181a;
+  --color-graphite: #2b3034;
+  --color-steel: #566067;
+  --color-line: #d6dadc;
+  --color-concrete: #edeff0;
+  --color-white: #fff;
+  --color-signal: #ffd91c;
+  --color-signal-deep: #f2c900;
+  --color-red: #be261b;
+  --color-green: #1c6b43;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-plate: 9px;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-xl--line-height: 1.2;
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-2xl--line-height: 1.08;
+  --text-3xl: clamp(2.25rem, 1.45rem + 3.6vw, 4.5rem);
+  --text-3xl--line-height: 1;
+
+  --spacing-gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --spacing-section: clamp(4rem, 9vw, 8rem);
+}
+
+@layer base {
+  html { font-size: 100%; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans text-base antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, summary, label, select, input { touch-action: manipulation; }
+  button:not(:disabled), summary, select, label[for] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 2px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-signal); }
+  ::selection { background: var(--color-signal); color: var(--color-ink); }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  dialog { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; color: inherit; }
+  dialog::backdrop { background: rgb(22 24 26 / 0.55); }
+  @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+}
+
+@utility wide { font-stretch: 125%; font-weight: 700; letter-spacing: -0.028em; }
+@utility wide-sm { font-stretch: 118%; font-weight: 650; letter-spacing: -0.012em; }
+@utility narrow { font-stretch: 88%; }
+@utility num { font-variant-numeric: tabular-nums lining-nums; }
+@utility wrap { margin-inline: auto; width: 100%; max-width: 92rem; padding-inline: var(--spacing-gutter); }
+@utility link { @apply underline decoration-1 underline-offset-4 hover:decoration-2; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-5 text-sm font-semibold text-center transition-colors duration-150 select-none; }
+  .btn:disabled, .btn[aria-disabled="true"] { @apply cursor-not-allowed opacity-50; }
+  .btn-signal { @apply bg-signal text-ink hover:bg-signal-deep; }
+  .btn-ink { @apply bg-ink text-white hover:bg-graphite; }
+  .btn-line { @apply border border-ink/70 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-white; }
+  .on-dark .btn-line { @apply border-white/50 text-white hover:border-white hover:bg-white hover:text-ink; }
+
+  .field { @apply block min-h-12 w-full rounded-md border border-steel/60 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-steel; }
+  .field:hover { @apply border-ink; }
+  .field[aria-invalid="true"] { @apply border-red; box-shadow: 0 0 0 1px var(--color-red); }
+  select.field, select.plate-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2316181a' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.25rem; }
+
+  /* The number plate: the site's one recurring device. It always holds a car. */
+  .plate { @apply relative rounded-plate border-2 border-ink bg-white text-ink; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgb(22 24 26 / 0.22); }
+  .plate-signal { background: var(--color-signal); box-shadow: inset 0 0 0 3px var(--color-signal), inset 0 0 0 4px rgb(22 24 26 / 0.3); }
+  .plate-text { @apply narrow font-bold; letter-spacing: 0.035em; }
+
+  /* A ruled sheet, like a page from a parts catalogue. */
+  .sheet { @apply overflow-hidden border-t border-l border-line; }
+  .sheet > ul { @apply -mr-px -mb-px grid; }
+  .sheet > ul > li { @apply relative flex flex-col border-r border-b border-line bg-white; }
+
+  .prose-car { @apply max-w-[44rem]; }
+  .prose-car h2 { @apply wide-sm mt-12 mb-3 text-xl; }
+  .prose-car h2:first-child { @apply mt-0; }
+  .prose-car h3 { @apply mt-7 mb-2 text-lg font-semibold; }
+  .prose-car p, .prose-car ul { @apply mt-4; }
+  .prose-car ul { @apply list-disc space-y-2 pl-5 marker:text-steel; }
+  .prose-car a { @apply link; }
+}
+
+@keyframes sheet-in { from { transform: translateX(100%); } }
+@keyframes rise-in { from { transform: translateY(24px); opacity: 0; } }
+dialog.drawer[open] { animation: sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog.rise[open] { animation: rise-in 0.2s ease-out; }

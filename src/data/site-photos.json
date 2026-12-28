@@ -1,0 +1,87 @@
+{
+ "work-thar": {
+  "src": "/media/site/work-thar.webp",
+  "width": 840,
+  "height": 1050
+ },
+ "work-bmw": {
+  "src": "/media/site/work-bmw.webp",
+  "width": 960,
+  "height": 720
+ },
+ "work-audi": {
+  "src": "/media/site/work-audi.webp",
+  "width": 960,
+  "height": 720
+ },
+ "showroom-front": {
+  "src": "/media/site/showroom-front.webp",
+  "width": 1331,
+  "height": 733
+ },
+ "showroom-angle": {
+  "src": "/media/site/showroom-angle.webp",
+  "width": 1200,
+  "height": 900
+ },
+ "gkg-cover-1": {
+  "src": "/media/site/gkg-cover-1.webp",
+  "width": 600,
+  "height": 800
+ },
+ "press-award": {
+  "src": "/media/site/press-award.webp",
+  "width": 224,
+  "height": 168
+ },
+ "brand-aozoom": {
+  "src": "/media/site/brand-aozoom.webp",
+  "width": 634,
+  "height": 156
+ },
+ "brand-blaupunkt": {
+  "src": "/media/site/brand-blaupunkt.webp",
+  "width": 655,
+  "height": 82
+ },
+ "brand-osram": {
+  "src": "/media/site/brand-osram.webp",
+  "width": 636,
+  "height": 144
+ },
+ "brand-philips": {
+  "src": "/media/site/brand-philips.webp",
+  "width": 644,
+  "height": 122
+ },
+ "review-kamal-1": {
+  "src": "/media/site/review-kamal-1.webp",
+  "width": 800,
+  "height": 1421
+ },
+ "review-bairu-1": {
+  "src": "/media/site/review-bairu-1.webp",
+  "width": 480,
+  "height": 1062
+ },
+ "review-vikram-1": {
+  "src": "/media/site/review-vikram-1.webp",
+  "width": 1080,
+  "height": 1440
+ },
+ "review-vikram-2": {
+  "src": "/media/site/review-vikram-2.webp",
+  "width": 1080,
+  "height": 810
+ },
+ "review-harish-2": {
+  "src": "/media/site/review-harish-2.webp",
+  "width": 1080,
+  "height": 1440
+ },
+ "logo": {
+  "src": "/media/site/logo.webp",
+  "width": 1063,
+  "height": 289
+ }
+}
