@@ -67,7 +67,7 @@ export const defaultSite: SiteContent = {
     { topic: "Delivery and returns", q: "Can I return or cancel an order?", a: "You can cancel for a full refund until we dispatch. If something arrives damaged, wrong or missing, tell us within 48 hours and send your unboxing video on WhatsApp. We do not take returns for a change of mind." },
     { topic: "Delivery and returns", q: "How do I claim warranty?", a: "The manufacturer's warranty card is in the box. Message us on WhatsApp with your order number and a photo of the card, and we'll guide you or handle it with the brand." },
     { topic: "Visiting", q: "Where are you?", a: "The showroom is on Wyra Road in Khammam, beside National Mart, near Sri Sri Circle. In Hyderabad we fit at The Detailing Mafia in Banjara Hills, Madhapur and Kompally." },
-    { topic: "Visiting", q: "When are you open?", a: "Every day from 10 am to 9 pm, and on Sundays until 3 pm. Festival hours may change, so message us before you drive in. For the Hyderabad fitting points, book on WhatsApp first." },
+    { topic: "Visiting", q: "When are you open?", a: "Monday to Saturday from 10 am to 9 pm, and Sunday from 10 am to 3 pm. Festival hours may change, so message us before you drive in. For the Hyderabad fitting points, book on WhatsApp first." },
   ],
   reviews: [
     { name: "Kamal", date: "August 2026", about: "LED headlights, Innova Crysta", text: "I went for Headlamps for Innova crysta,they suggested for LED lights having 2years warranty from company,price is little bit high 15k,but the result is 200% satisfied...never seen in my entire car world …" },

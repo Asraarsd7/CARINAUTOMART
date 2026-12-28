@@ -15,7 +15,7 @@ const row = async (number: string) => (await sql`select * from orders where numb
 const setStock = async (stock: number | null) => { await sql`update products set stock = ${stock}, availability = 'in_stock', status = 'published' where slug = ${SLUG}`; };
 let price = 0;
 
-test.beforeAll(async () => { price = (await sql`select price from products where slug = ${SLUG}`)[0].price; });
+test.beforeAll(async () => { await sql`delete from enquiries where name in ('Contact Tester','Return Tester')`; price = (await sql`select price from products where slug = ${SLUG}`)[0].price; });
 test.beforeEach(async () => { await sql`delete from rate_limits`; });
 test.afterAll(async () => { await setStock(null); await sql.end(); });
 

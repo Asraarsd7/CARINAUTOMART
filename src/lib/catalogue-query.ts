@@ -112,7 +112,8 @@ export type ListItem =
   | { kind: "product"; product: Product }
   | { kind: "range"; group: string; products: Product[]; lead: Product; fromPrice: number | null };
 
-/** Folds a range into one card when more than three of its members are in view. */
+/** Folds a long range into one card. Short ones stay as they are, so each size can be seen and bought. */
+const FOLD_ABOVE = 3;
 export function toListItems(products: Product[]): ListItem[] {
   const counts = new Map<string, Product[]>();
   for (const p of products) if (p.group) (counts.get(p.group) ?? counts.set(p.group, []).get(p.group)!).push(p);
@@ -120,7 +121,7 @@ export function toListItems(products: Product[]): ListItem[] {
   const items: ListItem[] = [];
   for (const p of products) {
     const members = p.group && RANGES[p.group] ? counts.get(p.group)! : null;
-    if (!members || members.length <= 3) { items.push({ kind: "product", product: p }); continue; }
+    if (!members || members.length <= FOLD_ABOVE) { items.push({ kind: "product", product: p }); continue; }
     if (done.has(p.group!)) continue;
     done.add(p.group!);
     const prices = members.flatMap((m) => (m.price === null ? [] : [m.price]));

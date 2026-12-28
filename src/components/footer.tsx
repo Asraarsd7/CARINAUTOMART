@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LEGAL, SOCIALS } from "@/data/site";
 import { getCatalogue } from "@/lib/catalogue";
 import { formatPhone } from "@/lib/format";
-import { clock } from "@/lib/hours";
+import { hoursInWords } from "@/lib/hours";
 import { getSite } from "@/lib/site";
 import { WaLink } from "./wa-link";
 
@@ -33,7 +33,7 @@ export async function Footer() {
           <div className="text-sm">
             <h2 className="font-semibold text-white">Khammam showroom</h2>
             <address className="mt-4 leading-relaxed not-italic">{LEGAL.address}</address>
-            <p className="mt-3">Every day {clock(site.hours.weekday.open)} to {clock(site.hours.weekday.close)}, Sundays until {clock(site.hours.sunday.close)}</p>
+            <p className="mt-3">{hoursInWords(site.hours)}</p>
             <p className="mt-3"><a className="break-all underline underline-offset-4 hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></p>
             <ul className="mt-3 flex flex-wrap gap-x-4">{SOCIALS.map((s) => <li key={s.name}><a className="inline-flex min-h-10 items-center hover:text-white hover:underline" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
           </div>

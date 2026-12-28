@@ -13,7 +13,7 @@ import photos from "@/data/site-photos.json";
 import { getCatalogue } from "@/lib/catalogue";
 import { filterProducts, vehicleIndex } from "@/lib/catalogue-query";
 import { inr, plural } from "@/lib/format";
-import { clock } from "@/lib/hours";
+import { hoursInWords } from "@/lib/hours";
 import { getSite } from "@/lib/site";
 import type { Product } from "@/lib/types";
 
@@ -139,7 +139,7 @@ export default async function Home() {
         <div className="wrap py-12 lg:py-16">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <h2 id="visit" className="wide max-w-[18ch] text-2xl">On Wyra Road since {LEGAL.since}</h2>
-            <p className="text-sm"><OpenNow hours={site.hours} /><br /><span className="text-steel">{clock(site.hours.weekday.open)} to {clock(site.hours.weekday.close)}, Sundays until {clock(site.hours.sunday.close)}</span></p>
+            <p className="text-sm"><OpenNow hours={site.hours} /><br /><span className="text-steel">{hoursInWords(site.hours)}</span></p>
           </div>
           <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {site.branches.map((b) => (

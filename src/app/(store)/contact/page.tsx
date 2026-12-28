@@ -9,7 +9,7 @@ import { WaLink } from "@/components/wa-link";
 import photos from "@/data/site-photos.json";
 import { enquiriesReady } from "@/lib/env";
 import { formatPhone } from "@/lib/format";
-import { clock } from "@/lib/hours";
+import { hoursInWords } from "@/lib/hours";
 import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Showroom, fitting points and contact", description: "Car In Automart in Khammam, Banjara Hills, Madhapur and Kompally. Addresses, hours, phone and WhatsApp.", alternates: { canonical: "/contact" } };
@@ -22,7 +22,7 @@ export default async function Contact() {
     <>
       <JsonLd data={storeJsonLd(site)} />
       <PageHead trail={[{ name: "Visit us", href: "/contact" }]} title="Visit or message us">
-        <p>Every day {clock(site.hours.weekday.open)} to {clock(site.hours.weekday.close)}, Sundays until {clock(site.hours.sunday.close)}. {site.hours.note}</p>
+        <p>{hoursInWords(site.hours)}. {site.hours.note}</p>
       </PageHead>
       <div className="wrap flex flex-wrap items-center gap-3 pb-12">
         <WaLink number={site.whatsapp} message="Hi, I have a question." className="btn btn-signal">WhatsApp {formatPhone(site.whatsapp)}</WaLink>

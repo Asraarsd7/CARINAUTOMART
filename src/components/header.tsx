@@ -17,7 +17,7 @@ export async function Header() {
   const index = vehicleIndex(cat.products);
   return (
     <>
-      <div className="on-dark bg-ink text-white">
+      <aside aria-label="Shop notice" className="on-dark bg-ink text-white">
         <div className="wrap flex min-h-10 items-center justify-between gap-6 py-1.5 text-xs">
           <p className="truncate">{site.announcement}</p>
           <p className="hidden shrink-0 items-center gap-5 md:flex">
@@ -25,7 +25,7 @@ export async function Header() {
             <a className="num inline-flex items-center gap-1.5 font-semibold hover:underline" href={`tel:+91${site.phone}`}><PhoneIcon width={15} height={15} />{formatPhone(site.phone)}</a>
           </p>
         </div>
-      </div>
+      </aside>
       <header className="sticky top-0 z-40 border-b border-line bg-white">
         <div className="wrap flex h-[4.25rem] items-center gap-2 min-[350px]:gap-3 lg:h-20 lg:gap-8">
           <Link href="/" className="-ml-1 shrink-0" aria-label="Car In Automart, home">

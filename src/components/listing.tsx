@@ -41,7 +41,8 @@ export async function Listing({ params, scope, path }: { params: SearchParams; s
           {folded > 0 && <>. Covers made for one car are grouped. <Link className="link" href={href({ expand: "1", page: null })}>List all {products.length}</Link></>}
           {query.expand && <>. <Link className="link" href={href({ expand: null, page: null })}>Group the covers</Link></>}
         </p>
-        {shown.length ? <ProductSheet items={shown} eager={2} columns="grid-cols-2 md:grid-cols-3 2xl:grid-cols-4" /> : (
+        <h2 className="sr-only">Products</h2>
+        {shown.length ? <ProductSheet items={shown} eager={2} columns={shown.length > 2 ? "grid-cols-2 md:grid-cols-3 2xl:grid-cols-4" : "grid-cols-2"} /> : (
           <div className="rounded-sm bg-concrete p-7 sm:p-12">
             <h2 className="wide-sm text-xl">Nothing matches {query.q ? `“${query.q}”` : "those filters"}</h2>
             <p className="mt-3 max-w-prose">We may still be able to get it. Tell us what you need, or widen the search.</p>

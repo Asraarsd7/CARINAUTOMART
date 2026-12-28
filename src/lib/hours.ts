@@ -19,3 +19,5 @@ export function openState(hours: Hours, now = new Date()): { open: boolean; labe
   const next = parts.weekday === "Sat" ? hours.sunday : hours.weekday;
   return { open: false, label: `Closed. Opens ${clock(next.open)} tomorrow` };
 }
+
+export const hoursInWords = (h: Hours) => `Monday to Saturday ${clock(h.weekday.open)} to ${clock(h.weekday.close)}, Sunday ${clock(h.sunday.open)} to ${clock(h.sunday.close)}`;

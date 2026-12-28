@@ -44,7 +44,7 @@ export default async function Products({ searchParams }: PageProps<"/admin/produ
               <div className="relative size-14 shrink-0 bg-white">{p.images[0] ? <Image src={p.images[0].src} alt="" fill sizes="96px" className="object-contain" /> : <span className="grid h-full place-items-center bg-concrete text-center text-xs text-steel">No photo</span>}</div>
               <div className="min-w-0"><Link href={`/admin/products/${p.slug}`} className="text-sm font-semibold hover:underline underline-offset-4">{p.name}</Link><p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-steel">{cat.categories.find((c) => c.slug === p.category)?.name}{p.status === "draft" && <Tag tone="quiet">Draft</Tag>}{p.notes.length > 0 && <Tag tone="wait">To confirm</Tag>}</p></div>
             </div>
-            <ActionForm key={`${p.price}|${p.stock}|${p.availability}|${p.status}`} action={quickEdit} className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[7rem_5.5rem_11rem_8rem_auto]">
+            <ActionForm key={`${p.price}|${p.stock}|${p.availability}|${p.status}`} action={quickEdit} className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[7rem_5.5rem_11rem_9.5rem_auto]">
               <input type="hidden" name="slug" value={p.slug} />
               <input className="field num" name="price" inputMode="numeric" defaultValue={p.price ?? ""} placeholder="Price ₹" aria-label={`Price of ${p.name}`} />
               <input className="field num" name="stock" inputMode="numeric" defaultValue={p.stock ?? ""} placeholder="Stock" aria-label={`Stock of ${p.name}`} />

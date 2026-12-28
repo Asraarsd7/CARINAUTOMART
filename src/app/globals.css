@@ -100,7 +100,7 @@
   .prose-car h3 { @apply mt-7 mb-2 text-lg font-semibold; }
   .prose-car p, .prose-car ul { @apply mt-4; }
   .prose-car ul { @apply list-disc space-y-2 pl-5 marker:text-steel; }
-  .prose-car a { @apply link; }
+  .prose-car a:not(.btn) { @apply link; }
 }
 
 @keyframes sheet-in { from { transform: translateX(100%); } }
