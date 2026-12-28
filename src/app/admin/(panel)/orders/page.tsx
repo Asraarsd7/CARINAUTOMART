@@ -13,7 +13,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
   const counts: Record<OrderView, number> = { "to-send": n.toSend, shipped: n.shipped, delivered: n.delivered, cancelled: n.cancelled, unpaid: n.unpaid };
   return (
     <>
-      <AdminHead title="Orders"><form className="flex w-full gap-2 sm:w-auto"><input className="field sm:w-72" type="search" name="q" defaultValue={q} aria-label="Search orders" placeholder="Order number, name or phone" /><button className="btn btn-ink">Search</button></form></AdminHead>
+      <AdminHead title="Orders"><form className="flex w-full gap-2 sm:w-auto"><input className="field sm:w-72" type="search" name="q" defaultValue={q} aria-label="Search orders" placeholder="Order number, name or phone" /><button className="btn btn-solid">Search</button></form></AdminHead>
       {q ? <p className="mb-5 text-sm">{total} found for “{q}”. <Link className="link" href="/admin/orders">Clear</Link></p> : <Tabs base="/admin/orders" param="view" current={view} options={(Object.keys(ORDER_VIEWS) as OrderView[]).map((v) => [v, ORDER_VIEWS[v], counts[v]])} />}
       <ul className="border border-line bg-white">
         {orders.map((o) => (

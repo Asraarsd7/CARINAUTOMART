@@ -2,29 +2,29 @@
 
 /*
  * Car In Automart design tokens.
- * Colours come from the business itself: the graphite showroom front, the
- * yellow of the sign and the red of its ribbon. One typeface, Archivo, does
- * every job by changing width: wide for headings, normal for reading,
- * narrow for number plates.
+ * Graphite is the colour of the showroom front, ivory is the page. The yellow
+ * of the sign is a marker only (focus, the cart count, "open now"), never a
+ * surface. Besley, a Clarendon, sets the headlines; Special Gothic does the rest.
  */
 @theme {
   --color-*: initial;
-  --color-ink: #16181a;
-  --color-graphite: #2b3034;
-  --color-steel: #566067;
-  --color-line: #d6dadc;
-  --color-concrete: #edeff0;
+  --color-ink: #1e2123;
+  --color-graphite: #3b4043;
+  --color-steel: #5b6062;
+  --color-ash: #b9bab4;
+  --color-line: #d3d1c7;
+  --color-concrete: #e7e5dc;
+  --color-ivory: #f4f3ed;
   --color-white: #fff;
   --color-signal: #ffd91c;
-  --color-signal-deep: #f2c900;
-  --color-red: #be261b;
+  --color-red: #a8261c;
   --color-green: #1c6b43;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-gothic), var(--font-rupee), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-besley), var(--font-rupee), ui-serif, Georgia, serif;
 
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-plate: 9px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4;
@@ -35,19 +35,19 @@
   --text-lg: 1.25rem;
   --text-lg--line-height: 1.45;
   --text-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  --text-xl--line-height: 1.2;
-  --text-2xl: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-xl--line-height: 1.22;
+  --text-2xl: clamp(1.8125rem, 1.35rem + 2vw, 3.125rem);
   --text-2xl--line-height: 1.08;
-  --text-3xl: clamp(2.25rem, 1.45rem + 3.6vw, 4.5rem);
-  --text-3xl--line-height: 1;
+  --text-3xl: clamp(2.375rem, 1.35rem + 4.5vw, 5.25rem);
+  --text-3xl--line-height: 1.02;
 
   --spacing-gutter: clamp(1.125rem, 4vw, 3.5rem);
-  --spacing-section: clamp(4rem, 9vw, 8rem);
+  --spacing-section: clamp(4.5rem, 10vw, 9rem);
 }
 
 @layer base {
   html { font-size: 100%; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-white text-ink font-sans text-base antialiased; }
+  body { @apply bg-ivory text-ink font-sans text-base antialiased; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   a, button, summary, label, select, input { touch-action: manipulation; }
@@ -58,44 +58,49 @@
   summary { list-style: none; }
   summary::-webkit-details-marker { display: none; }
   dialog { margin: 0; padding: 0; border: 0; max-width: none; max-height: none; color: inherit; }
-  dialog::backdrop { background: rgb(22 24 26 / 0.55); }
+  dialog::backdrop { background: rgb(20 22 23 / 0.6); }
   @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
   @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 }
 
-@utility wide { font-stretch: 125%; font-weight: 700; letter-spacing: -0.028em; }
-@utility wide-sm { font-stretch: 118%; font-weight: 650; letter-spacing: -0.012em; }
-@utility narrow { font-stretch: 88%; }
+@utility display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.022em; }
+@utility title { font-family: var(--font-display); font-weight: 450; letter-spacing: -0.012em; }
 @utility num { font-variant-numeric: tabular-nums lining-nums; }
 @utility wrap { margin-inline: auto; width: 100%; max-width: 92rem; padding-inline: var(--spacing-gutter); }
 @utility link { @apply underline decoration-1 underline-offset-4 hover:decoration-2; }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
 @layer components {
-  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-5 text-sm font-semibold text-center transition-colors duration-150 select-none; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-md px-5 text-sm font-medium text-center transition-colors duration-150 select-none; }
   .btn:disabled, .btn[aria-disabled="true"] { @apply cursor-not-allowed opacity-50; }
-  .btn-signal { @apply bg-signal text-ink hover:bg-signal-deep; }
-  .btn-ink { @apply bg-ink text-white hover:bg-graphite; }
-  .btn-line { @apply border border-ink/70 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-white; }
-  .on-dark .btn-line { @apply border-white/50 text-white hover:border-white hover:bg-white hover:text-ink; }
+  .btn-solid { @apply bg-ink text-ivory hover:bg-graphite; }
+  .on-dark .btn-solid { @apply bg-ivory text-ink hover:bg-white; }
+  .btn-line { @apply border border-ink/45 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-ivory; }
+  .on-dark .btn-line { @apply border-ivory/45 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink; }
 
   .field { @apply block min-h-12 w-full rounded-md border border-steel/60 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-steel; }
   .field:hover { @apply border-ink; }
   .field[aria-invalid="true"] { @apply border-red; box-shadow: 0 0 0 1px var(--color-red); }
-  select.field, select.plate-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2316181a' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.25rem; }
+  select.field, select.blank { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231e2123' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.25rem; }
 
-  /* The number plate: the site's one recurring device. It always holds a car. */
-  .plate { @apply relative rounded-plate border-2 border-ink bg-white text-ink; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgb(22 24 26 / 0.22); }
-  .plate-signal { background: var(--color-signal); box-shadow: inset 0 0 0 3px var(--color-signal), inset 0 0 0 4px rgb(22 24 26 / 0.3); }
-  .plate-text { @apply narrow font-bold; letter-spacing: 0.035em; }
+  /* A blank in a sentence, filled in by a native select. */
+  .blank { @apply min-h-12 w-full min-w-0 truncate border-b border-ink bg-transparent pl-0; }
+  .blank:disabled { @apply border-ink/30 text-steel; opacity: 1; }
 
-  /* A ruled sheet, like a page from a parts catalogue. */
-  .sheet { @apply overflow-hidden border border-line; }
-  .sheet > ul { @apply -mr-px -mb-px grid; }
-  .sheet > ul > li { @apply relative flex flex-col border-r border-b border-line bg-white; }
+  /* The picture beside the contents list follows the row being pointed at. */
+  .face { opacity: 0; transition: opacity 0.2s; }
+  .face:first-child { opacity: 1; }
+  .departments:has(li:nth-child(1) > a:is(:hover, :focus-visible)) .face:nth-child(1),
+  .departments:has(li:nth-child(2) > a:is(:hover, :focus-visible)) .face:nth-child(2),
+  .departments:has(li:nth-child(3) > a:is(:hover, :focus-visible)) .face:nth-child(3),
+  .departments:has(li:nth-child(4) > a:is(:hover, :focus-visible)) .face:nth-child(4),
+  .departments:has(li:nth-child(5) > a:is(:hover, :focus-visible)) .face:nth-child(5),
+  .departments:has(li:nth-child(6) > a:is(:hover, :focus-visible)) .face:nth-child(6),
+  .departments:has(li:nth-child(7) > a:is(:hover, :focus-visible)) .face:nth-child(7),
+  .departments:has(li:nth-child(8) > a:is(:hover, :focus-visible)) .face:nth-child(8) { opacity: 1; z-index: 1; }
 
   .prose-car { @apply max-w-[44rem]; }
-  .prose-car h2 { @apply wide-sm mt-12 mb-3 text-xl; }
+  .prose-car h2 { @apply title mt-12 mb-3 text-xl; }
   .prose-car h2:first-child { @apply mt-0; }
   .prose-car h3 { @apply mt-7 mb-2 text-lg font-semibold; }
   .prose-car p, .prose-car ul { @apply mt-4; }
@@ -103,7 +108,22 @@
   .prose-car a:not(.btn) { @apply link; }
 }
 
-@keyframes sheet-in { from { transform: translateX(100%); } }
-@keyframes rise-in { from { transform: translateY(24px); opacity: 0; } }
-dialog.drawer[open] { animation: sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
-dialog.rise[open] { animation: rise-in 0.2s ease-out; }
+/*
+ * Dialogs. Two rules keep them right on iPad and iPhone:
+ *
+ * 1. The dialog itself is the flex container. A percentage height inside a
+ *    dialog of automatic height resolves to 0 in Safari's engine, which once
+ *    left the search panel invisible.
+ * 2. Heights come from the visible part of the screen (dialog.tsx measures it),
+ *    because vh and dvh ignore the on-screen keyboard. The shadow on .full
+ *    keeps the page from flashing through while the keyboard slides away.
+ */
+dialog[open] { position: fixed; display: flex; flex-direction: column; --h: var(--visible-height, 100dvh); --t: var(--visible-top, 0px); }
+dialog.full { inset: var(--t) 0 auto 0; width: 100%; height: var(--h); box-shadow: 0 60vh 0 60vh var(--color-ivory); }
+dialog.drawer { inset: var(--t) 0 auto auto; width: min(26rem, 100vw); height: var(--h); }
+dialog.panel { inset: calc(var(--t) + max(0.75rem, var(--h) * 0.08)) 0 auto 0; margin-inline: auto; width: min(44rem, calc(100vw - 1.5rem)); height: auto; max-height: calc(var(--h) - max(0.75rem, var(--h) * 0.08) - 0.75rem); }
+
+@keyframes drawer-in { from { transform: translateX(1.5rem); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+dialog.drawer[open] { animation: drawer-in 0.18s ease-out; }
+dialog.full[open], dialog.panel[open] { animation: fade-in 0.14s ease-out; }

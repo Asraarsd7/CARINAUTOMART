@@ -28,13 +28,13 @@ export default async function Products({ searchParams }: PageProps<"/admin/produ
   const href = (n: number) => `/admin/products?${new URLSearchParams({ ...(q && { q }), ...(category && { category }), ...(view !== "all" && { view }), page: String(n) })}`;
   return (
     <>
-      <AdminHead title="Products"><Link href="/admin/products/new" className="btn btn-signal">Add a product</Link></AdminHead>
+      <AdminHead title="Products"><Link href="/admin/products/new" className="btn btn-solid">Add a product</Link></AdminHead>
       {one(sp.deleted) && <p role="status" className="mb-5 text-sm font-semibold text-green">The product was deleted.</p>}
       <form className="mb-5 grid gap-3 rounded-sm border border-line bg-white p-4 sm:grid-cols-[2fr_1fr_1fr_auto]">
         <input className="field" type="search" name="q" defaultValue={q} aria-label="Search products" placeholder="Search products" />
         <select className="field" name="category" defaultValue={category} aria-label="Category"><option value="">Every category</option>{cat.categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select>
         <select className="field" name="view" defaultValue={view} aria-label="Show">{Object.entries(VIEWS).map(([v, [label]]) => <option key={v} value={v}>{label}</option>)}</select>
-        <button className="btn btn-ink">Show</button>
+        <button className="btn btn-solid">Show</button>
       </form>
       <p className="mb-3 text-sm text-steel">{plural(list.length, "product")}. Leave the price blank for “price on enquiry”, and stock blank if you do not count it.</p>
       <ul className="border border-line bg-white">

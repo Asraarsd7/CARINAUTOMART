@@ -41,14 +41,14 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
 
   if (!mounted) return <div className="min-h-96" />;
   if (result) return (
-    <div ref={done} tabIndex={-1} className="rounded-sm bg-concrete p-7 focus:outline-none sm:p-12">
-      <h2 className="wide text-2xl">{result.confirmed ? "Paid. We have your order." : "We are checking your payment."}</h2>
-      <p className="mt-5">Your order number is <b className="plate plate-signal plate-text ml-1 inline-block px-3 py-1">{result.number}</b></p>
+    <div ref={done} tabIndex={-1} className="bg-concrete p-7 focus:outline-none sm:p-12">
+      <h2 className="display text-2xl">{result.confirmed ? "Paid. We have your order." : "We are checking your payment."}</h2>
+      <p className="mt-5">Your order number is <b className="num ml-1 font-medium">{result.number}</b></p>
       <p className="mt-5 max-w-prose">{result.confirmed ? "It leaves within 1 working day. Please record a video while you open the parcel; we need it for any claim about damage or a missing item." : "Your bank has not confirmed the payment to us yet. Do not pay again. Check the order in a few minutes, or message us with the number above."}</p>
-      <div className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-ink" href={`/track-order?order=${result.number}`}>Track this order</Link><a className="btn btn-line" href={waLink(whatsapp, `Hi, about my order ${result.number}: `)} target="_blank" rel="noopener">Message us</a></div>
+      <div className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-solid" href={`/track-order?order=${result.number}`}>Track this order</Link><a className="btn btn-line" href={waLink(whatsapp, `Hi, about my order ${result.number}: `)} target="_blank" rel="noopener">Message us</a></div>
     </div>
   );
-  if (!lines.length) return <div className="rounded-sm bg-concrete p-8"><p className="wide-sm text-xl">Your cart is empty</p><Link href="/shop?buyable=1" className="btn btn-signal mt-6">Go to the shop</Link></div>;
+  if (!lines.length) return <div className="bg-concrete p-8"><p className="title text-xl">Your cart is empty</p><Link href="/shop?buyable=1" className="btn btn-solid mt-6">Go to the shop</Link></div>;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -93,12 +93,12 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-16">
       <div className="grid gap-10">
-        <fieldset className="grid gap-5 sm:grid-cols-2"><legend className="wide-sm mb-5 text-xl">You</legend>
+        <fieldset className="grid gap-5 sm:grid-cols-2"><legend className="title mb-5 text-xl">You</legend>
           <Field className="sm:col-span-2" label="Full name" name="name" required autoComplete="name" error={fields.name} />
           <Field label="Mobile number" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={fields.phone} hint="For the courier, and to track your order" />
           <Field label="Email" name="email" type="email" inputMode="email" required autoComplete="email" error={fields.email} hint="For your order confirmation" />
         </fieldset>
-        <fieldset className="grid gap-5 sm:grid-cols-2"><legend className="wide-sm mb-5 text-xl">Delivery address</legend>
+        <fieldset className="grid gap-5 sm:grid-cols-2"><legend className="title mb-5 text-xl">Delivery address</legend>
           <Field label="PIN code" name="pincode" inputMode="numeric" maxLength={6} required autoComplete="postal-code" error={pinError} value={pin}
             hint={canDeliver(pin) && state ? `Free delivery, usually ${deliveryEstimate(state as DeliveryState)} after dispatch` : "We deliver to the southern states"}
             onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setPin(v); const s = stateForPincode(v); if (s) setState(s); }} />
@@ -109,16 +109,16 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
           <Field label="Your car" name="vehicle" placeholder="So we can check it fits" defaultValue={vehicle ? vehicleLabel(vehicle) : ""} error={fields.vehicle} />
         </fieldset>
       </div>
-      <aside className="self-start rounded-sm bg-concrete p-6 sm:p-8 lg:sticky lg:top-28" aria-label="Your order">
-        <h2 className="wide-sm text-lg">Your order</h2>
-        {notices.length > 0 && <ul role="status" className="mt-4 space-y-1 bg-signal p-3 text-sm font-semibold">{notices.map((n) => <li key={n}>{n}</li>)}</ul>}
+      <aside className="self-start bg-concrete p-6 sm:p-8 lg:sticky lg:top-28" aria-label="Your order">
+        <h2 className="title text-lg">Your order</h2>
+        {notices.length > 0 && <ul role="status" className="mt-4 space-y-1 border-l-2 border-red pl-3 text-sm font-medium">{notices.map((n) => <li key={n}>{n}</li>)}</ul>}
         {quote ? <div className={`num ${stale ? "opacity-50" : ""}`}>
           <ul className="mt-4 border-t border-ink/20 text-sm">{quote.lines.map((l) => <li key={l.slug} className="flex justify-between gap-4 border-b border-ink/20 py-3"><span className="min-w-0">{l.quantity} × {l.name}{l.variant && <span className="block text-steel">For {l.variant}</span>}</span><b>{inr(l.lineTotal)}</b></li>)}</ul>
           <div className="mt-3 flex justify-between text-sm"><span>Delivery</span><span>Free</span></div>
-          <div className="mt-3 flex items-baseline justify-between"><span className="font-semibold">Total</span><span className="wide-sm text-xl">{inr(quote.total)}</span></div>
+          <div className="mt-3 flex items-baseline justify-between"><span className="font-medium">Total</span><span className="title text-xl">{inr(quote.total)}</span></div>
         </div> : <p className="mt-4 text-sm">Checking prices…</p>}
-        {error && <p role="alert" className="mt-5 text-sm font-semibold text-red">{error}</p>}
-        <button className="btn btn-signal mt-6 w-full" disabled={!quote || stale || Boolean(busy)}>{busy === "starting" ? "Opening payment…" : busy === "paying" ? "Finish in the payment window" : busy === "verifying" ? "Confirming payment…" : `Pay ${quote ? inr(quote.total) : ""}`}</button>
+        {error && <p role="alert" className="mt-5 text-sm font-medium text-red">{error}</p>}
+        <button className="btn btn-solid mt-6 w-full" disabled={!quote || stale || Boolean(busy)}>{busy === "starting" ? "Opening payment…" : busy === "paying" ? "Finish in the payment window" : busy === "verifying" ? "Confirming payment…" : `Pay ${quote ? inr(quote.total) : ""}`}</button>
         <p className="mt-4 text-xs text-steel">You pay through Razorpay by UPI, card or net banking. By paying you accept our <Link className="link" href="/policies/terms">terms</Link> and <Link className="link" href="/policies/returns">returns policy</Link>. Trouble paying? Call {formatPhone(phone)}.</p>
       </aside>
     </form>

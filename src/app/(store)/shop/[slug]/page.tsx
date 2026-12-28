@@ -7,7 +7,9 @@ import { EnquiryDialog } from "@/components/enquiry-form";
 import { FitCheck } from "@/components/fit-check";
 import { Gallery } from "@/components/gallery";
 import { JsonLd, productJsonLd } from "@/components/json-ld";
+import { ModelName } from "@/components/model-name";
 import { Price } from "@/components/price";
+import { ProductImage } from "@/components/product-image";
 import { ProductSheet } from "@/components/product-tile";
 import { StickyBuy } from "@/components/sticky-buy";
 import { WaLink } from "@/components/wa-link";
@@ -16,6 +18,7 @@ import { fitmentYears, RANGES, relatedProducts } from "@/lib/catalogue-query";
 import { enquiriesReady, env } from "@/lib/env";
 import { isBuyable, MAX_QTY } from "@/lib/pricing";
 import { getSite } from "@/lib/site";
+import type { Product } from "@/lib/types";
 
 export const revalidate = 3600;
 export async function generateStaticParams() {
@@ -50,28 +53,29 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
   ];
   const chips = p.highlights.filter((h) => h !== "Authorised dealer" && !h.startsWith("Made for the "));
 
+  const second = p.images.slice(1).find((i) => i.kind === "cutout");
+
   return (
     <>
       <JsonLd data={productJsonLd(p)} />
       <div className="wrap pt-5"><Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: category.name, href: `/category/${category.slug}` }, { name: full, href: `/shop/${p.slug}` }]} /></div>
-      <div className="wrap grid gap-8 pt-4 pb-section lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14 lg:pt-6">
+      <div className="wrap grid gap-8 pt-4 pb-section md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16 lg:pt-6">
         <Gallery images={p.images} illustrative={p.category === "window-film"} />
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          {brand && <Link href={`/brands/${brand.slug}`} className="inline-flex min-h-8 items-center text-sm font-semibold underline-offset-4 hover:underline">{brand.name}{brand.authorisedDealer && <span className="ml-2 font-normal text-steel">Authorised dealer</span>}</Link>}
-          <h1 className="wide-sm mt-1 text-2xl [overflow-wrap:anywhere]">{p.title}</h1>
-          {p.variant && <p className="plate plate-text mt-4 inline-block max-w-full px-4 py-2 text-base leading-snug">{p.variant}</p>}
+        <div className="md:sticky md:top-24 md:self-start lg:top-28">
+          {brand && <Link href={`/brands/${brand.slug}`} className="inline-flex min-h-8 items-center text-sm font-medium underline-offset-4 hover:underline">{brand.name}{brand.authorisedDealer && <span className="ml-2 font-normal text-steel">Authorised dealer</span>}</Link>}
+          <h1 className="display mt-1 text-[clamp(1.875rem,1.2rem+2.1vw,3.125rem)] leading-[1.06] [overflow-wrap:anywhere]"><ModelName>{p.title}</ModelName></h1>
+          {p.variant && <p className="title mt-3 text-lg text-graphite">For {p.variant}</p>}
           <div className="mt-5"><Price product={p} size="lg" /></div>
           <p className="mt-1.5 text-sm text-steel">
             {buyable ? <>In stock. GST and delivery included.</> : p.availability === "in_store" ? "Sold and fitted in store, not online." : p.availability === "out_of_stock" || p.stock === 0 ? "Out of stock online. Ask us when it is due." : "Tell us your car and we reply with the price and stock."}
           </p>
           {p.description && <p className="mt-5">{p.description}</p>}
-          {chips.length > 0 && <ul className="mt-5 grid grid-cols-2 border-t border-line text-sm font-semibold">{chips.map((h) => <li key={h} className="border-b border-line py-2.5 pr-3">{h}</li>)}</ul>}
           {p.fitments.length > 0 && <FitCheck fitments={p.fitments} />}
 
           <div className="mt-6" id="buy">
             {buyable && <BuyBox slug={p.slug} name={full} max={Math.min(MAX_QTY, p.stock ?? MAX_QTY)} />}
-            <div className={`grid gap-3 ${buyable ? "mt-1" : ""} sm:grid-cols-2`}>
-              <WaLink number={site.whatsapp} message={ask} className={`btn ${buyable ? "btn-line" : "btn-signal"}`}>{buyable ? "Ask on WhatsApp" : "Get the price"}</WaLink>
+            <div className={`grid gap-3 ${buyable ? "mt-1" : ""} sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2`}>
+              <WaLink number={site.whatsapp} message={ask} className={`btn ${buyable ? "btn-line" : "btn-solid"}`}>{buyable ? "Ask on WhatsApp" : "Get the price"}</WaLink>
               {enquiriesReady()
                 ? <EnquiryDialog label="Ask for a call back" kind="product" subject={full} />
                 : <a className="btn btn-line" href={`tel:+91${site.phone}`}>Call the shop</a>}
@@ -88,30 +92,24 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
       </div>
 
       {(p.specs.length > 0 || p.fitments.length > 0) && (
-        <section className="bg-concrete py-14 lg:py-20">
-          <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <section className="bg-concrete py-14 lg:py-24">
+          <div className="wrap grid gap-12 md:grid-cols-2 md:gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="flex flex-col gap-10">
+              {p.fitments.length ? <CarList p={p} rangeSlug={range?.slug} /> : <p className="display max-w-[16ch] text-3xl leading-[1.06]">{(chips.length ? chips : [p.type]).join(", ")}.</p>}
+              {second && <div className="relative aspect-[4/3] max-md:hidden lg:max-w-[42rem]"><ProductImage image={second} sizes="(min-width:1024px) 42rem, 45vw" inset="p-[4%]" /></div>}
+            </div>
             <div>
-              <h2 className="wide-sm text-xl">Specification</h2>
-              <dl className="mt-6 border-t border-ink">{specs.map(([k, v]) => <div key={k + v} className="grid grid-cols-[minmax(7rem,2fr)_3fr] gap-4 border-b border-ink/15 py-3 text-sm"><dt className="text-steel">{k}</dt><dd className="num font-semibold">{v}</dd></div>)}</dl>
+              <h2 className="title text-xl">Specification</h2>
+              <dl className="mt-6 border-t border-ink">{specs.map(([k, v]) => <div key={k + v} className="grid grid-cols-[minmax(7rem,2fr)_3fr] gap-4 border-b border-ink/15 py-3 text-sm"><dt className="text-steel">{k}</dt><dd className="num font-medium">{v}</dd></div>)}</dl>
               <p className="mt-4 text-xs text-steel">From the manufacturer&rsquo;s details as listed by the shop. If a figure you need is missing, ask us.</p>
             </div>
-            {p.fitments.length > 0 && (
-              <div>
-                <h2 className="wide-sm text-xl">Listed for these cars</h2>
-                <ul className="mt-6 border-t border-ink text-sm">{p.fitments.map((f) => (
-                  <li key={f.listedAs} className="flex items-center justify-between gap-4 border-b border-ink/15 py-3"><span className="font-semibold">{f.listedAs}</span>{fitmentYears(f) && !f.listedAs.includes(String(f.yearFrom)) && <span className="num text-steel">{fitmentYears(f)}</span>}</li>
-                ))}</ul>
-                {p.fitmentNote && <p className="mt-4 text-sm">{p.fitmentNote}</p>}
-                {range && <Link className="link mt-4 inline-flex min-h-11 items-center text-sm font-semibold" href={`/range/${range.slug}`}>This cover for other cars</Link>}
-              </div>
-            )}
           </div>
         </section>
       )}
 
       {related.length > 0 && (
         <section className="wrap py-section" aria-labelledby="related">
-          <h2 id="related" className="wide-sm text-xl">{p.fitments.length && related.some((r) => r.fitments.length) ? "Also listed for the same car" : `More ${category.name.toLowerCase()}`}</h2>
+          <h2 id="related" className="title text-xl">{p.fitments.length && related.some((r) => r.fitments.length) ? "Also listed for the same car" : `More ${category.name.toLowerCase()}`}</h2>
           <div className="mt-6"><ProductSheet items={related.map((product) => ({ kind: "product", product }))} columns="grid-cols-2 lg:grid-cols-4" /></div>
         </section>
       )}
@@ -120,4 +118,18 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
   );
 }
 
-const Row = ({ term, children }: { term: string; children: React.ReactNode }) => <div className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line py-3"><dt className="font-semibold">{term}</dt><dd>{children}</dd></div>;
+/** For a car-specific product, the cars are the headline. */
+function CarList({ p, rangeSlug }: { p: Product; rangeSlug?: string }) {
+  return (
+    <div>
+      <h2 className="text-sm text-steel">{p.fitments.length > 1 ? "Listed for these cars" : "Listed for this car"}</h2>
+      <ul className={`display mt-3 ${p.fitments.length > 6 ? "text-xl sm:columns-2 sm:gap-10" : "text-2xl"}`}>{p.fitments.map((f) => (
+        <li key={f.listedAs} className="break-inside-avoid border-b border-ink/15 py-2">{f.listedAs}{fitmentYears(f) && !f.listedAs.includes(String(f.yearFrom)) && <span className="num text-steel"> {fitmentYears(f)}</span>}</li>
+      ))}</ul>
+      {p.fitmentNote && <p className="mt-5 max-w-prose text-sm">{p.fitmentNote}</p>}
+      {rangeSlug && <Link className="link mt-3 inline-flex min-h-11 items-center text-sm" href={`/range/${rangeSlug}`}>This cover for other cars</Link>}
+    </div>
+  );
+}
+
+const Row = ({ term, children }: { term: string; children: React.ReactNode }) => <div className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line py-3"><dt className="font-medium">{term}</dt><dd>{children}</dd></div>;

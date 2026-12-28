@@ -19,10 +19,10 @@ export function Booking({ services, branches, whatsapp, initialService }: { serv
     <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
       <div className="grid gap-8">
         <fieldset>
-          <legend className="mb-3 text-sm font-semibold">What does the car need?</legend>
-          <ul className="grid gap-2 sm:grid-cols-2">{services.map((s) => {
+          <legend className="mb-3 text-sm font-medium">What does the car need?</legend>
+          <ul className="grid gap-x-10 border-t border-ink sm:grid-cols-2">{services.map((s) => {
             const on = picked.includes(s.name);
-            return <li key={s.slug}><label className={`flex min-h-12 items-center gap-3 rounded-md border px-3.5 text-sm font-semibold ${on ? "border-ink bg-signal" : "border-steel/60 bg-white hover:border-ink"}`}><input type="checkbox" className="size-5 accent-ink" checked={on} onChange={() => setPicked(on ? picked.filter((x) => x !== s.name) : [...picked, s.name])} />{s.name}</label></li>;
+            return <li key={s.slug} className="border-b border-ink/20"><label className={`flex min-h-13 cursor-pointer items-center gap-3 underline-offset-4 hover:underline ${on ? "font-medium" : ""}`}><input type="checkbox" className="size-5 accent-ink" checked={on} onChange={() => setPicked(on ? picked.filter((x) => x !== s.name) : [...picked, s.name])} />{s.name}</label></li>;
           })}</ul>
         </fieldset>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -31,10 +31,10 @@ export function Booking({ services, branches, whatsapp, initialService }: { serv
         </div>
       </div>
       <div className="self-start lg:sticky lg:top-28">
-        <p className="mb-3 text-sm font-semibold">Your message</p>
-        <p className="rounded-md bg-white p-5 text-sm whitespace-pre-line" aria-live="polite">{message}</p>
-        {picked.length ? <a className="btn btn-signal mt-4 w-full" href={waLink(whatsapp, message)} target="_blank" rel="noopener"><WhatsAppIcon />Open in WhatsApp</a>
-          : <button type="button" className="btn btn-signal mt-4 w-full" disabled>Choose a service first</button>}
+        <p className="mb-3 text-sm font-medium">Your message</p>
+        <p className="border-l-2 border-ink bg-ivory p-5 text-sm whitespace-pre-line" aria-live="polite">{message}</p>
+        {picked.length ? <a className="btn btn-solid mt-4 w-full" href={waLink(whatsapp, message)} target="_blank" rel="noopener"><WhatsAppIcon />Open in WhatsApp</a>
+          : <button type="button" className="btn btn-solid mt-4 w-full" disabled>Choose a service first</button>}
         <p className="mt-3 text-xs text-steel">Nothing is sent until you press send in WhatsApp. We reply with the price and a time.</p>
       </div>
     </div>

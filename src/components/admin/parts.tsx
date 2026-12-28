@@ -4,12 +4,12 @@ export function AdminHead({ title, children, back }: { title: string; children?:
   return (
     <header className="mb-8">
       {back && <Link href={back.href} className="link inline-flex min-h-11 items-center text-sm">{back.label}</Link>}
-      <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="wide-sm text-2xl">{title}</h1>{children}</div>
+      <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="title text-2xl">{title}</h1>{children}</div>
     </header>
   );
 }
 export const Panel = ({ title, hint, children }: { title: string; hint?: React.ReactNode; children: React.ReactNode }) => (
-  <section className="rounded-sm border border-line bg-white p-5 sm:p-7"><h2 className="wide-sm text-lg">{title}</h2>{hint && <p className="mt-1 max-w-prose text-sm text-steel">{hint}</p>}<div className="mt-5">{children}</div></section>
+  <section className="rounded-sm border border-line bg-white p-5 sm:p-7"><h2 className="title text-lg">{title}</h2>{hint && <p className="mt-1 max-w-prose text-sm text-steel">{hint}</p>}<div className="mt-5">{children}</div></section>
 );
 const TONES = { good: "bg-green text-white", wait: "bg-signal text-ink", bad: "bg-red text-white", quiet: "border border-steel/50 text-steel" };
 export const Tag = ({ tone, children }: { tone: keyof typeof TONES; children: React.ReactNode }) => <span className={`inline-block rounded-sm px-2 py-0.5 text-xs font-semibold whitespace-nowrap ${TONES[tone]}`}>{children}</span>;

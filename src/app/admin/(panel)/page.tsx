@@ -23,8 +23,8 @@ export default async function Overview() {
     <>
       <AdminHead title="Overview" />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Link href="/admin/orders" className="rounded-sm bg-signal p-6 sm:p-8"><span className="wide num block text-3xl">{counts.toSend}</span><span className="mt-2 block font-semibold">{counts.toSend === 1 ? "order to send" : "orders to send"}</span></Link>
-        <Link href="/admin/enquiries" className="rounded-sm bg-ink p-6 text-white sm:p-8"><span className="wide num block text-3xl">{counts.newEnquiries}</span><span className="mt-2 block font-semibold">{counts.newEnquiries === 1 ? "new enquiry" : "new enquiries"}</span></Link>
+        <Link href="/admin/orders" className="rounded-sm bg-signal p-6 sm:p-8"><span className="display num block text-3xl">{counts.toSend}</span><span className="mt-2 block font-semibold">{counts.toSend === 1 ? "order to send" : "orders to send"}</span></Link>
+        <Link href="/admin/enquiries" className="rounded-sm bg-ink p-6 text-white sm:p-8"><span className="display num block text-3xl">{counts.newEnquiries}</span><span className="mt-2 block font-semibold">{counts.newEnquiries === 1 ? "new enquiry" : "new enquiries"}</span></Link>
       </div>
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
         <Panel title="Products to look at"><ul className="border-t border-line">{checks.map(([label, n, view]) => <li key={view} className="border-b border-line"><Link href={`/admin/products?view=${view}`} className="flex min-h-12 items-center justify-between gap-4 text-sm hover:underline underline-offset-4"><span>{label}</span><b className="num">{n}</b></Link></li>)}</ul></Panel>

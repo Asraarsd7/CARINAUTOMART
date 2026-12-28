@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const PAGES = ["/", "/shop", "/category/car-covers", "/shop/70mai-a510-dual-channel", "/shop/gkg-body-cover-velvet-kiger-punch-baleno", "/brands", "/range/carmore-titan-shield", "/fit", "/fit?make=Mercedes-Benz", "/services", "/about", "/contact", "/faqs", "/guides/choosing-a-car-cover", "/policies/shipping", "/cart", "/returns", "/track-order", "/nope", "/admin/login"];
-for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
+for (const width of [320, 375, 390, 768, 820, 1024, 1280, 1440]) {
   test(`nothing spills sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.addInitScript(() => localStorage.setItem("carin.cart", JSON.stringify([{ slug: "70mai-a510-dual-channel", quantity: 1 }, { slug: "blaupunkt-tyre-inflator-tif-30-da-12v", quantity: 2 }])));
@@ -41,11 +41,11 @@ test("menu, filter drawer and sticky buy bar", async ({ page }) => {
   await expect(page).toHaveURL(/f\.Resolution=4K/);
   await drawer.getByRole("button", { name: /^Show \d+ products?$/ }).tap(); await expect(drawer).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
-  await page.locator(".sheet article a").first().tap();
+  await page.locator(".products article a").first().tap();
   await expect(page.getByRole("heading", { name: "Specification" })).toBeAttached();
   const bar = page.locator(".fixed").getByRole("button", { name: "Add to cart" });
   await expect(async () => { await page.evaluate(() => scrollTo(0, document.body.scrollHeight * 0.6)); await expect(bar).toBeVisible({ timeout: 500 }); }).toPass({ timeout: 8000 });
-  await bar.tap(); await expect(page.getByRole("link", { name: "Cart, 1 item" })).toBeAttached();
+  await bar.tap(); await expect(page.getByRole("link", { name: "Cart 1 item" })).toBeAttached();
 });
 
 test("no text is cut off at 320px", async ({ page }) => {

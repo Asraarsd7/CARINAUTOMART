@@ -18,6 +18,7 @@
     "db:migrate": "node scripts/db/migrate.mjs",
     "db:seed": "node scripts/db/seed.mjs",
     "admin:hash": "node scripts/admin-hash.mjs",
+    "test:webkit": "node tests/webkit/dialogs.mjs",
     "test:e2e:build": "node tests/support/build.mjs"
   },
   "dependencies": {

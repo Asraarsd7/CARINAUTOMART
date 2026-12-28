@@ -14,7 +14,7 @@ export default async function Login() {
     <main className="grid min-h-dvh place-items-center bg-concrete p-5">
       <div className="w-full max-w-sm rounded-sm bg-white p-7 sm:p-9">
         <Image src={photos.logo.src} width={photos.logo.width} height={photos.logo.height} alt="Car In Automart" className="h-12 w-auto" preload />
-        <h1 className="wide-sm mt-7 text-xl">Sign in to the shop</h1>
+        <h1 className="title mt-7 text-xl">Sign in to the shop</h1>
         {env.admin ? (
           <ActionForm action={signIn} className="mt-6 grid gap-5">
             <AField label="Email" name="email" type="email" required autoComplete="username" />

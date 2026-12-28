@@ -32,8 +32,8 @@ export async function Listing({ params, scope, path }: { params: SearchParams; s
   const priced = products.some((p) => p.price !== null);
 
   return (
-    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-      <aside className="hidden lg:block"><div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2 pb-8 pl-1"><FilterPanel facets={facets} showPrice /></div></aside>
+    <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12 xl:gap-16">
+      <aside className="hidden lg:block"><div className="sticky top-28 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2 pb-8 pl-1"><FilterPanel facets={facets} showPrice /></div></aside>
       <div>
         <FilterBar facets={facets} total={products.length} sort={query.sort!} hasPrices={priced} />
         <p className="mb-4 text-sm text-steel" role="status">
@@ -42,9 +42,9 @@ export async function Listing({ params, scope, path }: { params: SearchParams; s
           {query.expand && <>. <Link className="link" href={href({ expand: null, page: null })}>Group the covers</Link></>}
         </p>
         <h2 className="sr-only">Products</h2>
-        {shown.length ? <ProductSheet items={shown} eager={2} columns={shown.length > 2 ? "grid-cols-2 md:grid-cols-3 2xl:grid-cols-4" : "grid-cols-2"} /> : (
-          <div className="rounded-sm bg-concrete p-7 sm:p-12">
-            <h2 className="wide-sm text-xl">Nothing matches {query.q ? `“${query.q}”` : "those filters"}</h2>
+        {shown.length ? <ProductSheet items={shown} eager={2} lead={page === 1 && shown.length > 6} columns={shown.length > 2 ? undefined : "grid-cols-2"} /> : (
+          <div className="border-t border-ink pt-8 pb-10">
+            <h2 className="title text-xl">Nothing matches {query.q ? `“${query.q}”` : "those filters"}</h2>
             <p className="mt-3 max-w-prose">We may still be able to get it. Tell us what you need, or widen the search.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <WaLink number={site.whatsapp} message={`Hi, I'm looking for: ${query.q ?? ""}`}>Ask on WhatsApp</WaLink>

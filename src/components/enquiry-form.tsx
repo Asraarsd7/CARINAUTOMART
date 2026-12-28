@@ -17,7 +17,7 @@ export function EnquiryForm({ kind, subject, subjects, submitLabel = "Send", mes
   const mounted = useMounted();
   useFocusError(form, fields);
 
-  if (state === "sent") return <div role="status" className="rounded-md bg-signal p-6"><p className="wide-sm text-lg">We have your message.</p><p className="mt-2 text-sm">{onSent ?? "We call or message you on the number you gave. For a faster answer, send us a WhatsApp too."}</p></div>;
+  if (state === "sent") return <div role="status" className="border-l-2 border-green py-2 pl-6"><p className="title text-lg">We have your message.</p><p className="mt-2 text-sm">{onSent ?? "We call or message you on the number you gave. For a faster answer, send us a WhatsApp too."}</p></div>;
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,7 +38,7 @@ export function EnquiryForm({ kind, subject, subjects, submitLabel = "Send", mes
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-5">
-      {subject && !subjects && <p className="border-l-4 border-signal pl-4 text-sm font-semibold">{subject}</p>}
+      {subject && !subjects && <p className="border-l-4 border-signal pl-4 text-sm font-medium">{subject}</p>}
       {orderNumber && <Field label="Order number" name="order" required placeholder="CIA-" autoCapitalize="characters" />}
       {subjects && <Field label={kind === "return" ? "What happened?" : "What is it about?"} name="subject" required defaultValue={subjects[0]}>{subjects.map((s) => <option key={s}>{s}</option>)}</Field>}
       <Field label="Your name" name="name" required autoComplete="name" error={fields.name} />
@@ -46,8 +46,8 @@ export function EnquiryForm({ kind, subject, subjects, submitLabel = "Send", mes
       {kind !== "return" && <Field key={mounted && vehicle ? "saved" : "blank"} label="Your car" name="vehicle" placeholder="Make, model and year" defaultValue={mounted && vehicle ? vehicleLabel(vehicle) : ""} error={fields.vehicle} />}
       <Area label={messageLabel} name="message" required={messageRequired} error={fields.message} />
       <div className="hidden" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      {error && <p role="alert" className="text-sm font-semibold text-red">{error}</p>}
-      <button className="btn btn-signal" disabled={state === "sending"}>{state === "sending" ? "Sending…" : submitLabel}</button>
+      {error && <p role="alert" className="text-sm font-medium text-red">{error}</p>}
+      <button className="btn btn-solid" disabled={state === "sending"}>{state === "sending" ? "Sending…" : submitLabel}</button>
       <p className="text-xs text-steel">Only the shop sees your number, and we use it only to answer you.</p>
     </form>
   );
@@ -58,7 +58,7 @@ export function EnquiryDialog({ label, ...props }: { label: string } & Props) {
   return (
     <>
       <button type="button" className="btn btn-line" onClick={() => setOpen(true)}>{label}</button>
-      <Dialog open={open} onClose={() => setOpen(false)} label={label} className="drawer ml-auto h-dvh w-[min(28rem,100vw)] bg-white"><div className="overflow-y-auto overscroll-contain p-5 sm:p-7"><EnquiryForm {...props} submitLabel="Ask for a call back" /></div></Dialog>
+      <Dialog open={open} onClose={() => setOpen(false)} label={label} kind="drawer"><div className="min-h-0 grow overflow-y-auto overscroll-contain p-5 sm:p-7"><EnquiryForm {...props} submitLabel="Ask for a call back" /></div></Dialog>
     </>
   );
 }

@@ -4,41 +4,37 @@ import { getCatalogue } from "@/lib/catalogue";
 import { formatPhone } from "@/lib/format";
 import { hoursInWords } from "@/lib/hours";
 import { getSite } from "@/lib/site";
-import { WaLink } from "./wa-link";
+import { waLink } from "@/lib/whatsapp";
 
-const Col = ({ title, links }: { title: string; links: [string, string][] }) => (
-  <div>
-    <h2 className="text-sm font-semibold text-white">{title}</h2>
-    <ul className="mt-3 text-sm">{links.map(([href, label]) => <li key={href}><Link className="inline-flex min-h-10 items-center hover:text-white hover:underline underline-offset-4" href={href}>{label}</Link></li>)}</ul>
+const Line = ({ title, links }: { title: string; links: [string, string][] }) => (
+  <div className="grid border-t border-ink/20 py-3 md:grid-cols-[11rem_1fr] md:py-2">
+    <h2 className="pt-2.5 text-sm text-steel">{title}</h2>
+    <ul className="flex flex-wrap gap-x-7 text-sm">{links.map(([href, label]) => <li key={href}><Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={href}>{label}</Link></li>)}</ul>
   </div>
 );
 
+/** An index page, not a sales pitch: how to reach the shop, then every part of the site on ruled lines. */
 export async function Footer() {
   const [site, cat] = await Promise.all([getSite(), getCatalogue()]);
   const live = new Set(cat.products.filter((p) => p.status === "published").map((p) => p.category));
+  const reach = "display num text-xl underline-offset-[6px] decoration-1 hover:underline";
   return (
-    <footer className="on-dark bg-ink text-[#b9c0c5]">
-      <div className="wrap pt-14 pb-10 lg:pt-20">
-        <div className="flex flex-col gap-8 border-b border-white/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
-          <p className="wide max-w-3xl text-2xl text-white">Not sure what suits your car? Send us the model and we&rsquo;ll tell you.</p>
-          <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
-            <WaLink number={site.whatsapp} message="Hi, please help me choose something for my car." className="btn btn-signal">WhatsApp {formatPhone(site.whatsapp)}</WaLink>
-            <a className="btn btn-line num" href={`tel:+91${site.phone}`}>Call {formatPhone(site.phone)}</a>
-          </div>
+    <footer className="bg-concrete">
+      <div className="wrap pt-14 pb-8 lg:pt-20">
+        <address className="grid gap-x-10 gap-y-7 pb-14 not-italic sm:grid-cols-2 lg:grid-cols-4 lg:pb-20">
+          <p><span className="block text-sm text-steel">Call</span><a className={reach} href={`tel:+91${site.phone}`}>{formatPhone(site.phone)}</a></p>
+          <p><span className="block text-sm text-steel">WhatsApp</span><a className={reach} href={waLink(site.whatsapp, "Hi, please help me choose something for my car.")} target="_blank" rel="noopener">{formatPhone(site.whatsapp)}</a></p>
+          <p className="text-sm"><span className="block text-steel">Showroom</span>{LEGAL.address}</p>
+          <p className="text-sm text-balance"><span className="block text-steel">Hours</span>{hoursInWords(site.hours)}<br /><a className="link [overflow-wrap:anywhere]" href={`mailto:${site.email}`}>{site.email}</a></p>
+        </address>
+        <Line title="Shop" links={[...cat.categories.filter((c) => live.has(c.slug)).map((c) => [`/category/${c.slug}`, c.name] as [string, string]), ["/brands", "Brands"], ["/fit", "Shop by car"]]} />
+        <Line title="Orders" links={[["/track-order", "Track an order"], ["/returns", "Return or report a problem"], ["/policies/shipping", "Shipping"], ["/policies/returns", "Returns and refunds"], ["/faqs", "Questions"]]} />
+        <Line title="Car In Automart" links={[["/about", "About"], ["/services", "Workshop"], ["/contact", "Showroom and fitting points"], ["/guides", "Guides"], ["/policies/terms", "Terms of sale"], ["/policies/privacy", "Privacy"]]} />
+        <div className="grid border-t border-ink/20 py-3 md:grid-cols-[11rem_1fr] md:py-2">
+          <h2 className="pt-2.5 text-sm text-steel">Elsewhere</h2>
+          <ul className="flex flex-wrap gap-x-7 text-sm">{SOCIALS.map((s) => <li key={s.name}><a className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-12 md:grid-cols-4">
-          <Col title="Shop" links={[...cat.categories.filter((c) => live.has(c.slug)).map((c) => [`/category/${c.slug}`, c.name] as [string, string]), ["/brands", "All brands"]]} />
-          <Col title="Help" links={[["/track-order", "Track an order"], ["/returns", "Return or report a problem"], ["/faqs", "Questions"], ["/guides", "Guides"], ["/policies/shipping", "Shipping"], ["/policies/returns", "Returns and refunds"]]} />
-          <Col title="Car In Automart" links={[["/about", "About us"], ["/services", "Detailing and service"], ["/contact", "Showroom and fitting points"], ["/policies/terms", "Terms of sale"], ["/policies/privacy", "Privacy"]]} />
-          <div className="text-sm">
-            <h2 className="font-semibold text-white">Khammam showroom</h2>
-            <address className="mt-4 leading-relaxed not-italic">{LEGAL.address}</address>
-            <p className="mt-3">{hoursInWords(site.hours)}</p>
-            <p className="mt-3"><a className="break-all underline underline-offset-4 hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></p>
-            <ul className="mt-3 flex flex-wrap gap-x-4">{SOCIALS.map((s) => <li key={s.name}><a className="inline-flex min-h-10 items-center hover:text-white hover:underline" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
-          </div>
-        </div>
-        <p className="mt-12 border-t border-white/15 pt-6 text-xs">© {new Date().getFullYear()} {LEGAL.entity}, trading as {LEGAL.tradingAs}. GSTIN {LEGAL.gstin}. Brand names and logos belong to their owners.</p>
+        <p className="border-t border-ink/20 pt-6 text-xs text-steel">© {new Date().getFullYear()} {LEGAL.entity}, trading as {LEGAL.tradingAs}. GSTIN {LEGAL.gstin}. Brand names and logos belong to their owners.</p>
       </div>
     </footer>
   );

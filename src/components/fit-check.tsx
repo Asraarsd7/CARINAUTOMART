@@ -10,7 +10,7 @@ export function FitCheck({ fitments }: { fitments: Fitment[] }) {
   if (!useMounted() || !vehicle) return null;
   const { fit, fitment } = fitStatus({ fitments }, vehicle);
   return (
-    <p role="status" className={`mt-5 flex items-start gap-3 rounded-md p-4 text-sm ${fit === "yes" ? "bg-signal" : "bg-concrete"}`}>
+    <p role="status" className={`mt-5 flex items-start gap-3 border-l-2 py-1 pl-4 text-sm ${fit === "yes" ? "border-green" : "border-ink"}`}>
       {fit === "yes" && <CheckIcon className="mt-0.5 shrink-0" width={20} height={20} />}
       <span>
         {fit === "yes" && <><b>Listed for your {vehicleLabel(vehicle)}.</b></>}

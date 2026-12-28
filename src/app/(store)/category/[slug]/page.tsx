@@ -28,18 +28,18 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
     <>
       <PageHead trail={[{ name: "Shop", href: "/shop" }, { name: category.name, href: `/category/${slug}` }]} title={category.name}><p>{category.blurb}</p></PageHead>
       {slug === "car-covers" && (
-        <div className="bg-signal"><div className="wrap flex flex-col gap-4 py-8 lg:flex-row lg:items-center lg:gap-10">
-          <h2 className="wide-sm shrink-0 text-xl">Which car is it for?</h2><div className="w-full max-w-3xl"><VehiclePicker index={vehicleIndex(inCategory)} /></div>
-        </div></div>
+        <div className="wrap grid gap-x-12 gap-y-5 pb-12 lg:grid-cols-[auto_1fr] lg:items-end lg:pb-16">
+          <h2 className="display text-2xl lg:pb-3">The one made for my</h2><VehiclePicker index={vehicleIndex(inCategory)} large />
+        </div>
       )}
       {slug === "window-film" && (
-        <div className="wrap"><div className="flex flex-col gap-5 rounded-sm bg-concrete p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="wrap"><div className="flex flex-col gap-5 border-l-2 border-ink pl-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-prose">Film is sold and fitted in store. Tell us your car and which windows, and we confirm the film, the shade and the price, within the rules for tinted glass in India.</p>
-          <WaLink number={site.whatsapp} message="Hi, please send me a price for window film (front, rear or sides): " className="btn btn-ink shrink-0">Ask about film</WaLink>
+          <WaLink number={site.whatsapp} message="Hi, please send me a price for window film (front, rear or sides): " className="btn btn-solid shrink-0">Ask about film</WaLink>
         </div></div>
       )}
-      <div className="wrap pt-8 pb-section"><Listing params={sp} scope={{ category: slug }} path={`/category/${slug}`} /></div>
-      <nav aria-label="Other categories" className="border-t border-line"><ul className="wrap flex flex-wrap gap-x-7 py-6">{others.map((c) => <li key={c.slug}><Link className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline underline-offset-4" href={`/category/${c.slug}`}>{c.name}</Link></li>)}</ul></nav>
+      <div className="wrap pb-section"><Listing params={sp} scope={{ category: slug }} path={`/category/${slug}`} /></div>
+      <nav aria-label="Other categories" className="border-t border-line"><ul className="wrap flex flex-wrap gap-x-7 py-6">{others.map((c) => <li key={c.slug}><Link className="inline-flex min-h-11 items-center text-sm font-medium hover:underline underline-offset-4" href={`/category/${c.slug}`}>{c.name}</Link></li>)}</ul></nav>
     </>
   );
 }

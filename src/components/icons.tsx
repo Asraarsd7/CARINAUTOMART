@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
 const Icon = ({ children, ...p }: SVGProps<SVGSVGElement>) => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true" {...p}>{children}</svg>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true" {...p}>{children}</svg>
 );
 type P = SVGProps<SVGSVGElement>;
 export const SearchIcon = (p: P) => <Icon {...p}><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></Icon>;
@@ -9,6 +9,7 @@ export const CartIcon = (p: P) => <Icon {...p}><path d="M2.5 4H5l2.2 11h11l2-8H6
 export const MenuIcon = (p: P) => <Icon {...p}><path d="M3.5 7h17M3.5 12h17M3.5 17h11" /></Icon>;
 export const CloseIcon = (p: P) => <Icon {...p}><path d="m5.5 5.5 13 13m0-13-13 13" /></Icon>;
 export const ArrowIcon = (p: P) => <Icon {...p}><path d="M4 12h15m-6-6 6 6-6 6" /></Icon>;
+export const ChevronIcon = ({ className = "", ...p }: P) => <Icon width={14} height={14} className={`transition-transform ${className}`} {...p}><path d="m4 9 8 7 8-7" /></Icon>;
 export const PlusIcon = (p: P) => <Icon {...p}><path d="M12 5v14M5 12h14" /></Icon>;
 export const MinusIcon = (p: P) => <Icon {...p}><path d="M5 12h14" /></Icon>;
 export const CheckIcon = (p: P) => <Icon {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></Icon>;

@@ -19,6 +19,8 @@ export default defineConfig({
   webServer: [start(3101, ".e2e/plain", plainEnv), ...(TEST_DB ? [start(3102, ".e2e/full", fullEnv, true)] : [])],
   projects: [
     { name: "desktop", testMatch: /(site|shop|a11y)\.spec\.ts/, use: { ...devices["Desktop Chrome"], baseURL: PLAIN } },
+    // Sizes and touch are set per test: iPad portrait and landscape, phone, desktop.
+    { name: "search", testMatch: /(search|navigation)\.spec\.ts/, use: { ...devices["Desktop Chrome"], baseURL: PLAIN } },
     { name: "mobile", testMatch: /mobile\.spec\.ts/, use: { ...devices["Pixel 7"], baseURL: PLAIN } },
     ...(TEST_DB ? [{ name: "backend", testMatch: /(orders|admin)\.spec\.ts/, use: { ...devices["Desktop Chrome"], baseURL: FULL } }] : []),
   ],

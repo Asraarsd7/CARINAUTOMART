@@ -16,14 +16,14 @@ export default async function Brands() {
     <>
       <PageHead trail={[{ name: "Brands", href: "/brands" }]} title="Brands"><p>We are an authorised dealer for {dealers.slice(0, -1).map((b) => b.name).join(", ")} and {dealers.at(-1)?.name}.</p></PageHead>
       <div className="wrap pb-section">
-        <div className="sheet"><ul className="grid-cols-2 lg:grid-cols-4">{dealers.map((b) => (
-          <li key={b.slug} className="hover:bg-concrete"><Link href={`/brands/${b.slug}`} className="flex h-full flex-col p-5 sm:p-7">
-            <span className="grid h-24 place-items-center sm:h-32">{b.logo ? <Image src={b.logo.src} width={b.logo.width} height={b.logo.height} alt="" sizes="240px" className="max-h-14 w-auto max-w-[85%] object-contain mix-blend-multiply" /> : <span className="wide-sm text-xl">{b.name}</span>}</span>
-            <span className="mt-4 font-semibold">{b.name}</span><span className="num text-sm text-steel">{plural(b.count, "product")}</span>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-4">{dealers.map((b) => (
+          <li key={b.slug}><Link href={`/brands/${b.slug}`} className="group block">
+            <span className="grid aspect-[4/3] place-items-center bg-concrete">{b.logo ? <Image src={b.logo.src} width={b.logo.width} height={b.logo.height} alt="" sizes="240px" className="max-h-16 w-auto max-w-[62%] object-contain mix-blend-multiply" /> : <span className="title text-xl">{b.name}</span>}</span>
+            <span className="mt-3 flex justify-between gap-3 text-sm"><span className="font-medium underline-offset-4 group-hover:underline">{b.name}</span><span className="num text-steel">{plural(b.count, "product")}</span></span>
           </Link></li>
-        ))}</ul></div>
-        <ul className="mt-12 grid gap-x-10 border-t border-ink sm:grid-cols-2 xl:grid-cols-3">{rest.map((b) => (
-          <li key={b.slug} className="border-b border-line"><Link href={`/brands/${b.slug}`} className="group flex min-h-20 items-center justify-between gap-5 py-3"><span className="wide-sm text-xl group-hover:underline underline-offset-4">{b.name}</span><span className="num text-right text-sm text-steel">{plural(b.count, "product")}<br />{b.sells}</span></Link></li>
+        ))}</ul>
+        <ul className="mt-16 grid gap-x-10 border-t border-ink sm:grid-cols-2 xl:grid-cols-3">{rest.map((b) => (
+          <li key={b.slug} className="border-b border-line"><Link href={`/brands/${b.slug}`} className="group flex min-h-20 items-center justify-between gap-5 py-3"><span className="title text-xl group-hover:underline underline-offset-4">{b.name}</span><span className="num text-right text-sm text-steel">{plural(b.count, "product")}<br />{b.sells}</span></Link></li>
         ))}</ul>
       </div>
     </>

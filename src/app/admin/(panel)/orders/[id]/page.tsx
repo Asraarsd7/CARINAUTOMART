@@ -19,7 +19,7 @@ export default async function OrderPage({ params }: PageProps<"/admin/orders/[id
         <div className="grid gap-5">
           <Panel title="Items"><ul className="num border-t border-line">{o.items.map((i) => <li key={i.slug} className="flex justify-between gap-4 border-b border-line py-3 text-sm"><span>{i.quantity} × {i.name}{i.variant && <span className="block text-steel">For {i.variant}</span>}</span><b>{inr(i.price * i.quantity)}</b></li>)}</ul><p className="num mt-4 flex justify-between font-bold"><span>Total, GST included</span><span>{inr(o.total)}</span></p></Panel>
           <Panel title="Progress">
-            {unpaid && <div className="mb-6 rounded-sm bg-concrete p-4 text-sm"><p className="mb-3">This order has not been paid for. If the customer says they have paid, check with Razorpay.</p><ActionForm action={checkPayment}><input type="hidden" name="id" value={o.id} /><SaveBar label="Check payment" tone="btn-ink" /></ActionForm></div>}
+            {unpaid && <div className="mb-6 rounded-sm bg-concrete p-4 text-sm"><p className="mb-3">This order has not been paid for. If the customer says they have paid, check with Razorpay.</p><ActionForm action={checkPayment}><input type="hidden" name="id" value={o.id} /><SaveBar label="Check payment" tone="btn-solid" /></ActionForm></div>}
             <ActionForm key={o.status} action={updateOrder} className="grid gap-5 sm:grid-cols-2">
               <input type="hidden" name="id" value={o.id} />
               <AField label="Status" name="status" required defaultValue={o.status}><option value="received">Received</option><option value="confirmed">Confirmed</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></AField>

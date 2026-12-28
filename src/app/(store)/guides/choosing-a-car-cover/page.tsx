@@ -8,7 +8,7 @@ import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Choosing a car cover", description: "Size, fabric, straps and how to put it on. What to check before you buy a car cover.", alternates: { canonical: "/guides/choosing-a-car-cover" } };
 
-const Shot = ({ src, alt, caption }: { src: string; alt: string; caption: string }) => <figure className="my-8"><Image src={src} width={600} height={800} alt={alt} sizes="(min-width:700px) 600px, 100vw" className="aspect-[4/3] w-full rounded-sm object-cover" /><figcaption className="mt-2 text-sm text-steel">{caption}</figcaption></figure>;
+const Shot = ({ src, alt, caption }: { src: string; alt: string; caption: string }) => <figure className="my-8"><Image src={src} width={600} height={800} alt={alt} sizes="(min-width:700px) 600px, 100vw" className="aspect-[4/3] w-full object-cover" /><figcaption className="mt-2 text-sm text-steel">{caption}</figcaption></figure>;
 
 export default async function Guide() {
   const site = await getSite();
@@ -43,7 +43,7 @@ export default async function Guide() {
         <h2>When a cover is not enough</h2>
         <p>A cover protects a parked car. It does not stop the heat in a car you drive every day; <Link href="/category/window-film">window film</Link> and a sunshade do that better. If you park under a tree, though, a cover is the only thing that keeps sap and droppings off the paint.</p>
       </div>
-      <div className="mt-12 flex flex-wrap gap-3"><Link href="/category/car-covers" className="btn btn-signal">See car covers</Link><WaLink number={site.whatsapp} message="Hi, which car cover fits my car?" className="btn btn-line">Ask which one fits</WaLink></div></article>
+      <div className="mt-12 flex flex-wrap gap-3"><Link href="/category/car-covers" className="btn btn-solid">See car covers</Link><WaLink number={site.whatsapp} message="Hi, which car cover fits my car?" className="btn btn-line">Ask which one fits</WaLink></div></article>
     </>
   );
 }

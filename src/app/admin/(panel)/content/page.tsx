@@ -17,7 +17,7 @@ export default async function Content() {
       <AdminHead title="Shop details" />
       <div className="grid gap-5">
         <Section id="contact" title="Contact" cols>
-          <AField className="sm:col-span-2" label="Line at the very top of the site" name="announcement" defaultValue={s.announcement} />
+          <AField className="sm:col-span-2" label="One-line notice, shown in the shop menu" name="announcement" defaultValue={s.announcement} />
           <AField label="Phone" name="phone" required defaultValue={s.phone} /><AField label="WhatsApp" name="whatsapp" required defaultValue={s.whatsapp} /><AField label="Email" name="email" type="email" required defaultValue={s.email} />
         </Section>
         <Section id="hours" title="Opening hours" hint="The “open now” line follows these, in Indian time." cols>

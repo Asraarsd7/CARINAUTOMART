@@ -22,10 +22,10 @@ export default async function Enquiries({ searchParams }: PageProps<"/admin/enqu
           <li key={e.id} className="grid gap-6 rounded-sm border border-line bg-white p-5 lg:grid-cols-[1fr_20rem] lg:p-7">
             <div className="min-w-0 text-sm">
               <p className="text-steel">{KIND[e.kind]}, {formatDateTime(e.createdAt)}</p>
-              <h2 className="wide-sm mt-1 text-lg">{e.name}</h2>
+              <h2 className="title mt-1 text-lg">{e.name}</h2>
               {e.subject && <p className="mt-2 font-semibold">{e.subject}</p>}{e.vehicle && <p>Car: {e.vehicle}</p>}
               {e.message && <p className="mt-3 max-w-prose text-base whitespace-pre-line [overflow-wrap:anywhere]">{e.message}</p>}
-              <div className="mt-5 flex flex-wrap gap-3"><a className="btn btn-ink" href={`tel:+91${e.phone}`}>Call {formatPhone(e.phone)}</a><a className="btn btn-line" href={waLink(e.phone, `Hello ${e.name}, this is Car In Automart. `)} target="_blank" rel="noopener">WhatsApp</a>{e.email && <a className="btn btn-line" href={`mailto:${e.email}`}>Email</a>}</div>
+              <div className="mt-5 flex flex-wrap gap-3"><a className="btn btn-solid" href={`tel:+91${e.phone}`}>Call {formatPhone(e.phone)}</a><a className="btn btn-line" href={waLink(e.phone, `Hello ${e.name}, this is Car In Automart. `)} target="_blank" rel="noopener">WhatsApp</a>{e.email && <a className="btn btn-line" href={`mailto:${e.email}`}>Email</a>}</div>
             </div>
             <ActionForm action={updateEnquiry} className="grid content-start gap-4"><input type="hidden" name="id" value={e.id} />
               <AField label="Status" name="status" required defaultValue={e.status}><option value="new">New</option><option value="in_progress">In progress</option><option value="closed">Closed</option></AField>

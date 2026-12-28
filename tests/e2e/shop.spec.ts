@@ -27,7 +27,7 @@ test("filters, sorting and paging change the list and the address", async ({ pag
   await expect(page.getByText("31 products")).toBeVisible();
   await page.getByRole("complementary").getByRole("checkbox", { name: /^Pioneer/ }).check();
   await expect(page).toHaveURL(/brand=Pioneer/);
-  const cards = page.locator(".sheet article");
+  const cards = page.locator(".products article");
   await expect(page.getByRole("button", { name: "Pioneer Remove" })).toBeVisible();
   for (const t of await cards.locator("p").first().allTextContents()) expect(t).toBe("Pioneer");
   await page.getByLabel("Sort").selectOption("price-asc");
@@ -49,7 +49,7 @@ test("vehicle finder shows only listed products and remembers the car", async ({
   await main.getByRole("button", { name: "Show what fits" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Hyundai Creta" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /products? listed for this car/ })).toBeVisible();
-  await page.locator(".sheet article a").first().click();
+  await page.locator(".products article a").first().click();
   await expect(page.getByText(/Listed for your Hyundai Creta|Check the year/)).toBeVisible();
   await page.goto("/range/carmore-titan-shield");
   await expect(page.getByRole("button", { name: /Your car: Hyundai Creta/ })).toBeVisible();
@@ -65,7 +65,7 @@ test("product page: photos, quantity and cart", async ({ page }) => {
   await page.keyboard.press("Escape"); await expect(viewer).toBeHidden();
   await page.getByRole("button", { name: "One more" }).click();
   await page.getByRole("button", { name: "Add to cart" }).click();
-  await expect(page.getByRole("link", { name: "Cart, 2 items" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cart 2 items" })).toBeVisible();
   await page.getByRole("link", { name: "Go to cart" }).click();
   await expect(page.getByRole("complementary", { name: "Order total" }).getByText("₹43,418").first()).toBeVisible();
   await page.getByRole("button", { name: "One fewer" }).click();
@@ -73,7 +73,7 @@ test("product page: photos, quantity and cart", async ({ page }) => {
   const href = await page.getByRole("link", { name: "Order on WhatsApp" }).getAttribute("href");
   const text = new URL(href!).searchParams.get("text")!;
   expect(href).toContain("wa.me/919381367570"); expect(text).toContain("70mai A510"); expect(text).toContain("₹21,709");
-  await page.reload(); await expect(page.getByRole("link", { name: "Cart, 1 item" })).toBeVisible();
+  await page.reload(); await expect(page.getByRole("link", { name: "Cart 1 item" })).toBeVisible();
   await page.getByRole("button", { name: /^Remove/ }).click();
   await expect(page.getByRole("heading", { name: "Nothing in here yet" })).toBeVisible();
 });
@@ -89,7 +89,7 @@ test("the cart corrects tampered or outdated contents and says so", async ({ pag
 
 test("products without a price ask for an enquiry instead of a sale", async ({ page }) => {
   await page.goto("/category/window-film");
-  await page.locator(".sheet article a").first().click();
+  await page.locator(".products article a").first().click();
   await expect(page.getByRole("button", { name: "Add to cart" })).toHaveCount(0);
   await expect(page.getByRole("main").getByRole("link", { name: "Get the price" })).toHaveAttribute("href", /wa\.me\/919381367570/);
 });

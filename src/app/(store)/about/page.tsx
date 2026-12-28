@@ -14,7 +14,7 @@ export default async function About() {
   return (
     <>
       <PageHead trail={[{ name: "About", href: "/about" }]} title={`In Khammam since ${LEGAL.since}`}><p>Car In Automart sells car accessories, fits them, and looks after the cars they go on.</p></PageHead>
-      <div className="relative aspect-[4/3] sm:aspect-[2/1] lg:aspect-[21/9]"><Image src={photos["showroom-front"].src} alt="The Car In Automart showroom on Wyra Road, Khammam" fill preload sizes="100vw" className="object-cover object-[50%_62%]" /></div>
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[2/1] lg:aspect-[21/9]"><Image src={photos["showroom-front"].src} alt="The Car In Automart showroom on Wyra Road, Khammam" fill preload sizes="100vw" className="scale-[1.01] object-cover object-[50%_62%]" /></div>
       <div className="wrap grid gap-12 py-section lg:grid-cols-12 lg:gap-x-8">
         <div className="prose-car lg:col-span-6">
           <h2>What we do</h2>
@@ -31,9 +31,9 @@ export default async function About() {
           </ul>
         </div>
         <div className="grid content-start gap-10 lg:col-span-5 lg:col-start-8">
-          <div className="relative aspect-[4/5]"><Image src={photos["work-thar"].src} alt="A red Mahindra Thar in the Car In detailing bay" fill sizes="(min-width:1024px) 40vw, 100vw" className="rounded-sm object-cover" /></div>
-          <figure className="flex items-start gap-5 border-t-2 border-ink pt-5"><Image src={photos["press-award"].src} width={photos["press-award"].width} height={photos["press-award"].height} alt="Two men on a stage holding a trophy and a framed certificate" sizes="160px" className="w-32 shrink-0 rounded-sm" />
-            <figcaption className="text-sm"><b className="block text-base">{AWARD.title}</b>{AWARD.body}<br /><a className="link mt-2 inline-block font-semibold" href={AWARD.url} target="_blank" rel="noopener">Read Telangana Today&rsquo;s report</a></figcaption></figure>
+          <div className="relative aspect-[4/5]"><Image src={photos["work-thar"].src} alt="A red Mahindra Thar in the Car In detailing bay" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" /></div>
+          <figure className="flex items-start gap-5 border-t border-ink pt-5"><Image src={photos["press-award"].src} width={photos["press-award"].width} height={photos["press-award"].height} alt="Two men on a stage holding a trophy and a framed certificate" sizes="160px" className="w-32 shrink-0" />
+            <figcaption className="text-sm"><b className="block text-base">{AWARD.title}</b>{AWARD.body}<br /><a className="link mt-2 inline-block font-medium" href={AWARD.url} target="_blank" rel="noopener">Read Telangana Today&rsquo;s report</a></figcaption></figure>
         </div>
       </div>
     </>

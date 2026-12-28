@@ -10,8 +10,8 @@ const YEARS = Array.from({ length: 17 }, (_, i) => new Date().getFullYear() - i)
 
 export const fitHref = (v: Vehicle) => `/fit?${new URLSearchParams({ make: v.make, model: v.model, ...(v.year && { year: String(v.year) }) })}`;
 
-/** Make → model → (year, only where a listing depends on it). */
-export function VehiclePicker({ index, initial, onDone, submitLabel = "Show what fits" }: { index: VehicleIndex; initial?: Partial<Vehicle> | null; onDone?: (v: Vehicle) => void; submitLabel?: string }) {
+/** A sentence with blanks: make, model, and the year only where a listing depends on it. */
+export function VehiclePicker({ index, initial, onDone, submitLabel = "Show what fits", large }: { index: VehicleIndex; initial?: Partial<Vehicle> | null; onDone?: (v: Vehicle) => void; submitLabel?: string; large?: boolean }) {
   const router = useRouter();
   const { setVehicle } = useVehicle();
   const id = useId();
@@ -20,36 +20,42 @@ export function VehiclePicker({ index, initial, onDone, submitLabel = "Show what
   const [year, setYear] = useState(initial?.year ? String(initial.year) : "");
   const models = index.find((m) => m.make === make)?.models ?? [];
   const needsYear = models.find((m) => m.model === model)?.hasYears;
-  const cell = "plate-select plate-text h-14 w-full min-w-0 truncate bg-transparent pl-4 text-lg disabled:opacity-45";
+  const cell = `blank display ${large ? "h-14 text-xl lg:h-18 lg:text-2xl" : "text-lg"}`;
 
   return (
-    <form className="plate flex flex-col p-1.5 sm:flex-row" onSubmit={(e) => {
+    <form className={`flex flex-col gap-x-5 gap-y-4 sm:flex-row sm:items-end ${large ? "lg:gap-x-8" : ""}`} onSubmit={(e) => {
       e.preventDefault();
       if (!make || !model) return;
       const v: Vehicle = { make, model, year: needsYear && year ? Number(year) : null };
       setVehicle(v);
       if (onDone) onDone(v); else router.push(fitHref(v));
     }}>
-      <label className="sr-only" htmlFor={`${id}-make`}>Make</label>
-      <select id={`${id}-make`} className={cell} value={make} required onChange={(e) => { setMake(e.target.value); setModel(""); setYear(""); }}>
-        <option value="">Make</option>
-        {index.map((m) => <option key={m.make}>{m.make}</option>)}
-      </select>
-      <span className="mx-3 h-px shrink-0 bg-ink/20 sm:mx-0 sm:my-3 sm:h-auto sm:w-px" />
-      <label className="sr-only" htmlFor={`${id}-model`}>Model</label>
-      <select id={`${id}-model`} className={cell} value={model} required disabled={!make} onChange={(e) => { setModel(e.target.value); setYear(""); }}>
-        <option value="">Model</option>
-        {models.map((m) => <option key={m.model}>{m.model}</option>)}
-      </select>
-      {needsYear && <>
-        <span className="mx-3 h-px shrink-0 bg-ink/20 sm:mx-0 sm:my-3 sm:h-auto sm:w-px" />
-        <label className="sr-only" htmlFor={`${id}-year`}>Year</label>
-        <select id={`${id}-year`} className={cell} value={year} onChange={(e) => setYear(e.target.value)}>
-          <option value="">Any year</option>
-          {YEARS.map((y) => <option key={y}>{y}</option>)}
-        </select>
-      </>}
-      <button className="btn btn-signal m-0.5 mt-1.5 shrink-0 whitespace-nowrap sm:mt-0.5" type="submit">{submitLabel}<ArrowIcon width={18} height={18} /></button>
+      <div className="flex min-w-0 grow gap-x-5 lg:gap-x-8">
+        <div className="min-w-0 flex-1">
+          <label className="sr-only" htmlFor={`${id}-make`}>Make</label>
+          <select id={`${id}-make`} className={cell} value={make} required onChange={(e) => { setMake(e.target.value); setModel(""); setYear(""); }}>
+            <option value="">Make</option>
+            {index.map((m) => <option key={m.make}>{m.make}</option>)}
+          </select>
+        </div>
+        <div className="min-w-0 flex-1">
+          <label className="sr-only" htmlFor={`${id}-model`}>Model</label>
+          <select id={`${id}-model`} className={cell} value={model} required disabled={!make} onChange={(e) => { setModel(e.target.value); setYear(""); }}>
+            <option value="">Model</option>
+            {models.map((m) => <option key={m.model}>{m.model}</option>)}
+          </select>
+        </div>
+        {needsYear && (
+          <div className="w-32 shrink-0">
+            <label className="sr-only" htmlFor={`${id}-year`}>Year</label>
+            <select id={`${id}-year`} className={cell} value={year} onChange={(e) => setYear(e.target.value)}>
+              <option value="">Any year</option>
+              {YEARS.map((y) => <option key={y}>{y}</option>)}
+            </select>
+          </div>
+        )}
+      </div>
+      <button className="btn btn-solid shrink-0 whitespace-nowrap" type="submit">{submitLabel}<ArrowIcon width={18} height={18} /></button>
     </form>
   );
 }

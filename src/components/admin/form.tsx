@@ -24,7 +24,7 @@ export function ActionForm({ action, children, className, confirm }: { action: (
   );
 }
 
-export function SaveBar({ label = "Save", tone = "btn-signal", className = "" }: { label?: string; tone?: string; className?: string }) {
+export function SaveBar({ label = "Save", tone = "btn-solid", className = "" }: { label?: string; tone?: string; className?: string }) {
   const { state, pending } = useContext(FormState);
   return (
     <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className}`}>

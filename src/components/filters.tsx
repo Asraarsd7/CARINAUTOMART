@@ -51,17 +51,17 @@ export function FilterPanel({ facets, showPrice }: { facets: FacetGroup[]; showP
   const box = "size-5 shrink-0 accent-ink";
   return (
     <div className={`transition-opacity ${pending ? "opacity-60" : ""}`}>
-      <div className="flex min-h-11 items-center justify-between"><p className="wide-sm text-lg">Filter</p>{active.length > 0 && <button type="button" onClick={clear} className="link min-h-11 text-sm">Clear</button>}</div>
-      <label className="flex min-h-12 items-center gap-3 border-t border-line text-sm font-semibold"><input type="checkbox" className={box} checked={sp.get("buyable") === "1"} onChange={() => toggle("buyable", "1")} />In stock to buy online</label>
+      <div className="flex items-center lg:min-h-11 justify-between"><p className="title text-lg max-lg:hidden">Filter</p>{active.length > 0 && <button type="button" onClick={clear} className="link min-h-11 text-sm">Clear</button>}</div>
+      <label className="flex min-h-12 items-center gap-3 border-t border-line text-sm font-medium"><input type="checkbox" className={box} checked={sp.get("buyable") === "1"} onChange={() => toggle("buyable", "1")} />In stock to buy online</label>
       {facets.map((g) => (
         <details key={g.name} open className="group border-t border-line">
-          <summary className="flex min-h-12 items-center justify-between text-sm font-semibold">{g.name}<span aria-hidden className="text-lg font-normal group-open:hidden">+</span><span aria-hidden className="hidden text-lg font-normal group-open:inline">−</span></summary>
+          <summary className="flex min-h-12 items-center justify-between text-sm font-medium">{g.name}<span aria-hidden className="text-lg font-normal group-open:hidden">+</span><span aria-hidden className="hidden text-lg font-normal group-open:inline">−</span></summary>
           <ul className="pb-3">{g.options.map((o) => (
             <li key={o.value}><label className="flex min-h-10 items-center gap-3 text-sm max-lg:min-h-11"><input type="checkbox" className={box} checked={sp.getAll(keyFor(g.name)).includes(o.value)} onChange={() => toggle(keyFor(g.name), o.value)} /><span className="grow">{o.value}</span><span className="num text-xs text-steel">{o.count}</span></label></li>
           ))}</ul>
         </details>
       ))}
-      {showPrice && <div className="border-t border-line pt-4"><p className="mb-3 text-sm font-semibold">Price</p><PriceRange /></div>}
+      {showPrice && <div className="border-t border-line pt-4"><p className="mb-3 text-sm font-medium">Price</p><PriceRange /></div>}
     </div>
   );
 }
@@ -74,21 +74,21 @@ export function FilterBar({ facets, total, sort, hasPrices }: { facets: FacetGro
   return (
     <>
       <div className="mb-4 flex items-stretch gap-3 lg:justify-end">
-        <button type="button" className="btn btn-line grow lg:hidden" onClick={() => setOpen(true)}><FilterIcon />Filter{active.length > 0 && <span className="num grid size-6 place-items-center rounded-full bg-signal text-xs text-ink">{active.length}</span>}</button>
+        <button type="button" className="btn btn-line grow lg:hidden" onClick={() => setOpen(true)}><FilterIcon />Filter{active.length > 0 && <span className="num grid size-6 place-items-center bg-ink text-xs text-ivory">{active.length}</span>}</button>
         <label className="grow lg:flex lg:grow-0 lg:items-center lg:gap-3"><span className="sr-only text-sm lg:not-sr-only">Sort</span>
-          <select className="field text-sm" value={sort} onChange={(e) => go((p) => (e.target.value === "featured" ? p.delete("sort") : p.set("sort", e.target.value)))}>
+          <select className="field" value={sort} onChange={(e) => go((p) => (e.target.value === "featured" ? p.delete("sort") : p.set("sort", e.target.value)))}>
             {Object.entries(SORTS).filter(([k]) => hasPrices || !k.startsWith("price")).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </label>
       </div>
       {active.length > 0 && (
         <ul className="mb-4 flex flex-wrap gap-2" aria-label="Filters in use">
-          {active.map(([k, v]) => <li key={k + v}><button type="button" onClick={() => (k === "min" || k === "max" ? go((p) => p.delete(k)) : toggle(k, v))} className="inline-flex min-h-10 items-center gap-2 rounded-md bg-ink pr-2 pl-3 text-xs font-semibold text-white">{chipLabel(k, v)}<CloseIcon width={16} height={16} /><span className="sr-only">Remove</span></button></li>)}
+          {active.map(([k, v]) => <li key={k + v}><button type="button" onClick={() => (k === "min" || k === "max" ? go((p) => p.delete(k)) : toggle(k, v))} className="inline-flex min-h-10 items-center gap-2 rounded-md bg-ink pr-2 pl-3 text-xs font-medium text-ivory">{chipLabel(k, v)}<CloseIcon width={16} height={16} /><span className="sr-only">Remove</span></button></li>)}
         </ul>
       )}
-      <Dialog open={open} onClose={() => setOpen(false)} label="Filter" className="drawer ml-auto h-dvh w-[min(25rem,100vw)] bg-white">
-        <div className="grow overflow-y-auto overscroll-contain px-5 pt-2 pb-6"><FilterPanel facets={facets} showPrice /></div>
-        <div className="shrink-0 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"><button type="button" className="btn btn-ink w-full" onClick={() => setOpen(false)}>Show {plural(total, "product")}</button></div>
+      <Dialog open={open} onClose={() => setOpen(false)} label="Filter" kind="drawer">
+        <div className="min-h-0 grow overflow-y-auto overscroll-contain px-5 pt-2 pb-6 sm:px-7"><FilterPanel facets={facets} showPrice /></div>
+        <div className="shrink-0 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"><button type="button" className="btn btn-solid w-full" onClick={() => setOpen(false)}>Show {plural(total, "product")}</button></div>
       </Dialog>
     </>
   );

@@ -70,9 +70,9 @@ export const defaultSite: SiteContent = {
     { topic: "Visiting", q: "When are you open?", a: "Monday to Saturday from 10 am to 9 pm, and Sunday from 10 am to 3 pm. Festival hours may change, so message us before you drive in. For the Hyderabad fitting points, book on WhatsApp first." },
   ],
   reviews: [
+    { name: "Rahul", date: "March 2026", about: "LED headlights, Renault Duster", text: "Purchased the best LED headlights fomy Renault Duster 2019 model, happy with their products, one place to go for car accessories." },
     { name: "Kamal", date: "August 2026", about: "LED headlights, Innova Crysta", text: "I went for Headlamps for Innova crysta,they suggested for LED lights having 2years warranty from company,price is little bit high 15k,but the result is 200% satisfied...never seen in my entire car world …" },
     { name: "Krishnarao", date: "February 2026", about: "Paint protection film", text: "After installing the PPF my car gets more effective looks aland ik so happy about their service thank you carin automate for ur valuable service" },
-    { name: "Rahul", date: "March 2026", about: "LED headlights, Renault Duster", text: "Purchased the best LED headlights fomy Renault Duster 2019 model, happy with their products, one place to go for car accessories." },
   ],
 };
 

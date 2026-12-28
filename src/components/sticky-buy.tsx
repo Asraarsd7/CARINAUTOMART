@@ -18,10 +18,10 @@ export function StickyBuy({ slug, name, price }: { slug: string; name: string; p
   }, []);
   if (!show) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white px-gutter py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ivory px-gutter py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="flex items-center justify-between gap-4">
-        <div className="min-w-0"><p className="truncate text-xs text-steel">{name}</p><p className="num text-lg leading-tight font-bold">{inr(price)}</p></div>
-        <button type="button" className="btn btn-signal shrink-0" onClick={() => { add(slug); setAdded(true); setTimeout(() => setAdded(false), 1800); }}>{added ? "Added" : "Add to cart"}</button>
+        <div className="min-w-0"><p className="truncate text-xs text-steel">{name}</p><p className="num text-lg leading-tight font-medium">{inr(price)}</p></div>
+        <button type="button" className="btn btn-solid shrink-0" onClick={() => { add(slug); setAdded(true); setTimeout(() => setAdded(false), 1800); }}>{added ? "Added" : "Add to cart"}</button>
       </div>
     </div>
   );
