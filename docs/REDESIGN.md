@@ -6,7 +6,7 @@ What was wrong, what changed and what is still open. Prices, products, orders, p
 
 Two faults, both in how the panel was sized. They were measured in WebKitGTK 2.52, which shares its layout engine with Safari, and in Chromium at iPad sizes.
 
-1. **The panel had no height.** From 640px up, the dialog's height was automatic and the box inside it was `height: 100%`. Safari's engine resolves that to 0. The page dimmed, the field took the focus and the results loaded, but everything sat in a strip 0px tall. Chrome falls back to the height of the contents, so the fault never showed there. Phones were fine because their panel had a fixed height. "Your car" had the same fault.
+1. **The panel had no height.** From 640px up, the dialog's height was automatic and the box inside it was `height: 100%`. Safari's engine resolves that to 0. The page dimmed, the field took the focus and the results loaded, but everything sat in a strip 0px tall. Chrome falls back to the height of the contents, so the fault never showed there. The live site was checked in the same engine on 28 December 2026: 7 results loaded into a panel 0px tall. Phones were fine because their panel had a fixed height. "Your car" had the same fault.
 2. **The keyboard hid the results.** The panel was sized in `vh`, which does not shrink when the iPad's keyboard opens. With a 400px keyboard in landscape, the last 4 rows, "See all results" included, could not be reached even by scrolling.
 
 The Shop menu also opened only on hover, so a landscape iPad had no way to open it.
