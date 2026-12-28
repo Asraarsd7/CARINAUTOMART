@@ -47,7 +47,7 @@ test("a shopper can pay and then track the order", async ({ page }) => {
   for (const [label, v] of [["Full name", buyer.name], ["Mobile number", buyer.phone], ["Email", buyer.email], ["House number and street", buyer.line1], ["Town or city", buyer.city]]) await page.getByLabel(label).fill(v);
   await page.getByRole("button", { name: /^Pay ₹/ }).click();
   await expect(page.getByRole("heading", { name: "Paid. We have your order." })).toBeVisible();
-  const number = (await page.locator(".plate-signal", { hasText: "CIA-" }).textContent())!;
+  const number = (await page.locator("b", { hasText: "CIA-" }).textContent())!;
   expect(await row(number)).toMatchObject({ payment_status: "paid", status: "received", total: price, phone: "9676867570" });
   expect((await sql`select stock from products where slug = ${SLUG}`)[0].stock).toBe(4);
   const sent = mails(number);

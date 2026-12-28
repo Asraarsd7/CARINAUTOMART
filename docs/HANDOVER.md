@@ -1,6 +1,6 @@
 # Handover notes
 
-What the business needs to decide or supply. Setup steps are in the [README](../README.md), and the product-by-product list is in the [catalogue audit](CATALOGUE-AUDIT.md).
+What the business needs to decide or supply. Setup steps are in the [README](../README.md), the product-by-product list is in the [catalogue audit](CATALOGUE-AUDIT.md), and the design and the iPad fix are in [the redesign notes](REDESIGN.md).
 
 ## Before launch
 

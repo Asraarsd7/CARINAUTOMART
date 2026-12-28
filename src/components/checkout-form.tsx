@@ -43,7 +43,7 @@ export function CheckoutForm({ phone, whatsapp }: { phone: string; whatsapp: str
   if (result) return (
     <div ref={done} tabIndex={-1} className="bg-concrete p-7 focus:outline-none sm:p-12">
       <h2 className="display text-2xl">{result.confirmed ? "Paid. We have your order." : "We are checking your payment."}</h2>
-      <p className="mt-5">Your order number is <b className="num ml-1 font-medium">{result.number}</b></p>
+      <p className="mt-5">Your order number is <b className="num title ml-1 text-xl">{result.number}</b></p>
       <p className="mt-5 max-w-prose">{result.confirmed ? "It leaves within 1 working day. Please record a video while you open the parcel; we need it for any claim about damage or a missing item." : "Your bank has not confirmed the payment to us yet. Do not pay again. Check the order in a few minutes, or message us with the number above."}</p>
       <div className="mt-7 flex flex-wrap gap-3"><Link className="btn btn-solid" href={`/track-order?order=${result.number}`}>Track this order</Link><a className="btn btn-line" href={waLink(whatsapp, `Hi, about my order ${result.number}: `)} target="_blank" rel="noopener">Message us</a></div>
     </div>

@@ -23,7 +23,7 @@ export default async function Overview() {
     <>
       <AdminHead title="Overview" />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Link href="/admin/orders" className="rounded-sm bg-signal p-6 sm:p-8"><span className="display num block text-3xl">{counts.toSend}</span><span className="mt-2 block font-semibold">{counts.toSend === 1 ? "order to send" : "orders to send"}</span></Link>
+        <Link href="/admin/orders" className="border border-line bg-white p-6 sm:p-8"><span className="display num block text-3xl">{counts.toSend}</span><span className="mt-2 block font-semibold">{counts.toSend === 1 ? "order to send" : "orders to send"}</span></Link>
         <Link href="/admin/enquiries" className="rounded-sm bg-ink p-6 text-white sm:p-8"><span className="display num block text-3xl">{counts.newEnquiries}</span><span className="mt-2 block font-semibold">{counts.newEnquiries === 1 ? "new enquiry" : "new enquiries"}</span></Link>
       </div>
       <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">

@@ -20,11 +20,11 @@ export function CartView({ whatsapp }: { whatsapp: string }) {
     <>
       {Notices}
       <div className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-16">
-        <ul className="border-t border-ink">{quote.lines.map((l) => {
+        <ul className="-mt-5">{quote.lines.map((l) => {
           const quantity = lines.find((x) => x.slug === l.slug)?.quantity ?? l.quantity;
           return (
             <li key={l.slug} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-5 sm:grid-cols-[8rem_1fr] sm:gap-6">
-              <Link href={`/shop/${l.slug}`} tabIndex={-1} aria-hidden className="relative block aspect-square bg-concrete">{l.image && <Image src={l.image} alt="" fill sizes="128px" className="object-contain" />}</Link>
+              <Link href={`/shop/${l.slug}`} tabIndex={-1} aria-hidden className="relative block aspect-square bg-concrete">{l.image && <Image src={l.image} alt="" fill sizes="128px" className="object-contain mix-blend-multiply" />}</Link>
               <div className="flex min-w-0 flex-col">
                 <div className="flex justify-between gap-4"><div className="min-w-0"><Link href={`/shop/${l.slug}`} className="font-medium hover:underline underline-offset-4">{l.name}</Link>{l.variant && <p className="text-sm text-steel">For {l.variant}</p>}<p className="num mt-0.5 text-sm text-steel">{inr(l.price)} each</p></div><p className="num shrink-0 font-medium">{inr(l.price * quantity)}</p></div>
                 <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><Stepper value={quantity} max={l.available} onChange={(n) => set(l.slug, n)} label={l.name} /><button type="button" className="link min-h-11 text-sm" onClick={() => set(l.slug, 0)}>Remove<span className="sr-only"> {l.name}</span></button></div>

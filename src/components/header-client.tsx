@@ -49,7 +49,7 @@ export function ShopPanel({ categories, dealers, announcement }: { categories: M
           <div className="text-sm">
             <ul>{[["/shop", "Everything in the shop"], ["/shop?buyable=1", "What you can buy online"], ["/fit", "Shop by car"], ["/brands", "All brands"]].map(([href, label]) => <li key={href}><Link onClick={close} href={href} className="flex min-h-11 items-center underline-offset-4 hover:underline">{label}</Link></li>)}</ul>
             <p className="mt-5 text-steel">Authorised dealer for {dealers.map((d, i) => <span key={d.slug}>{i > 0 && (i === dealers.length - 1 ? " and " : ", ")}<Link onClick={close} className="link text-ink" href={`/brands/${d.slug}`}>{d.name}</Link></span>)}.</p>
-            {announcement && <p className="mt-3 text-steel">{announcement}.</p>}
+            {announcement && <p className="mt-3 text-steel">{announcement}</p>}
           </div>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function Menu({ categories, index, phone, whatsapp, hours, announcement }
             <div className="pt-7 sm:pt-4">
               <Link href={vehicle ? fitHref(vehicle) : "/fit"} onClick={close} className="btn btn-line w-full">{vehicle ? `What fits my ${vehicleLabel(vehicle)}` : `Choose your car, ${index.length} makes`}</Link>
               <ul className="mt-5 grid grid-cols-2 gap-x-5 text-sm sm:grid-cols-1">{more.map(([href, label]) => <li key={href}><Link onClick={close} href={href} className="flex min-h-12 items-center">{label}</Link></li>)}</ul>
-              {announcement && <p className="mt-5 text-sm text-steel">{announcement}.</p>}
+              {announcement && <p className="mt-5 text-sm text-steel">{announcement}</p>}
             </div>
           </div>
         </nav>

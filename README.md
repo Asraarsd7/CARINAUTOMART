@@ -79,7 +79,7 @@ src/data             Bundled catalogue, shop details, policies
 db                   SQL migrations, applied in name order
 scripts              Catalogue import, database, admin password
 research             Source material from the previous site. Not deployed.
-docs                 Catalogue audit and handover notes
+docs                 Design direction, catalogue audit and handover notes
 ```
 
 - **Colours, type and spacing:** the `@theme` block in `src/app/globals.css`.
@@ -96,7 +96,9 @@ npm run lint
 npm test                    # unit tests
 
 npm run test:e2e:build      # builds the copies the browser tests use
-npm run test:e2e            # shop on desktop and phone, accessibility
+npm run test:e2e            # shop on desktop, tablet and phone, search on iPad sizes, accessibility
+
+npm run test:webkit         # dialogs in Safari's engine; see docs/REDESIGN.md
 ```
 
-To include orders, payments and the admin, set `TEST_DATABASE_URL` for both browser-test commands, pointing at a **throwaway** database that has been migrated and seeded. These tests write to it. They use local stand-ins for Razorpay and Resend, so nothing is charged or sent.
+To include orders, payments and the admin, set `TEST_DATABASE_URL` for both browser-test commands, pointing at a **throwaway** database that has been migrated and seeded. These tests write to it. They use local stand-ins for Razorpay and Resend, so nothing is charged or sent. Run `npm run test:e2e:build` again before each run: the last one leaves a sold-out product page in its cache.

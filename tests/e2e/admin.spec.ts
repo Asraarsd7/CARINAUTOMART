@@ -53,7 +53,7 @@ test("add a product with a photo, and shoppers can find it", async ({ browser })
   await expect(shopper.getByRole("heading", { level: 1 })).toHaveText("E2E Test Lamp"); await expect(shopper.getByText("₹1,234").first()).toBeVisible();
   const img = shopper.getByRole("img", { name: "Red test lamp" }).first();
   await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
-  await shopper.goto("/shop?q=e2e+lamp"); await expect(shopper.locator(".sheet article")).toHaveCount(1);
+  await shopper.goto("/shop?q=e2e+lamp"); await expect(shopper.locator(".products article")).toHaveCount(1);
   await shopper.goto("/fit?make=Kia&model=Testmobile&year=2020"); await expect(shopper.getByText("1 product listed for this car")).toBeVisible();
   await shopper.close();
 });
@@ -122,7 +122,7 @@ test("enquiries can be read and closed", async () => {
 
 test("shop details change the shop", async ({ request }) => {
   await page.goto("/admin/content");
-  await page.getByLabel("Line at the very top of the site").fill("E2E announcement"); await page.getByRole("button", { name: "Save" }).first().click(); await saved("Saved. The shop shows it now.");
+  await page.getByLabel("One-line notice, shown in the shop menu").fill("E2E announcement"); await page.getByRole("button", { name: "Save" }).first().click(); await saved("Saved. The shop shows it now.");
   await expect.poll(async () => (await request.get("/about")).text()).toContain("E2E announcement");
   await page.getByLabel("Sunday, closes").fill("09:00"); await page.locator("section").filter({ hasText: "Opening hours" }).getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("Closing time must be after opening time")).toBeVisible();

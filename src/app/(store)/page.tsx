@@ -11,7 +11,7 @@ import { Price } from "@/components/price";
 import { ProductImage } from "@/components/product-image";
 import { Reviews } from "@/components/reviews";
 import { VehiclePicker } from "@/components/vehicle-picker";
-import { AWARD, LEGAL } from "@/data/site";
+import { AWARD } from "@/data/site";
 import photos from "@/data/site-photos.json";
 import { getCatalogue } from "@/lib/catalogue";
 import { filterProducts, vehicleIndex } from "@/lib/catalogue-query";
@@ -52,7 +52,7 @@ export default async function Home() {
           <div className="wrap relative z-10 mt-5 pb-9 sm:mt-7 lg:absolute lg:inset-x-0 lg:top-[4.2vw] lg:mt-0 lg:pb-0">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:block lg:w-[34vw] 2xl:w-[31rem]">
               <p className="max-w-[34ch] text-ivory/90 lg:text-[clamp(1rem,1.25vw,1.25rem)] lg:leading-normal">Dash cams, lights, head units and covers. Delivered free across South India, or fitted for you in Khammam and Hyderabad.</p>
-              <div className="flex gap-3 lg:mt-[1.8vw]"><Link href="/shop" className="btn btn-solid">Enter the shop</Link><Link href="/services" className="btn btn-line">Book the workshop</Link></div>
+              <div className="flex flex-wrap gap-3 max-[349px]:*:grow lg:mt-[1.8vw]"><Link href="/shop" className="btn btn-solid">Enter the shop</Link><Link href="/services" className="btn btn-line">Book the workshop</Link></div>
             </div>
           </div>
           <Image src={showroom} alt="The graphite front of the Car In Automart showroom on Wyra Road, Khammam, with cars in its open bays" preload fetchPriority="high" sizes="(min-width: 768px) 100vw, 190vw" className="aspect-[660/564] w-full object-cover object-right md:aspect-auto md:h-auto" />
@@ -139,7 +139,7 @@ export default async function Home() {
         <div className="grid gap-x-12 gap-y-9 lg:grid-cols-12">
           <div className="relative aspect-[4/3] lg:col-span-7 lg:-ml-gutter"><Image src={photos["showroom-angle"].src} alt="The showroom sign and its board of services, from the road" fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" /></div>
           <div className="lg:col-span-5 lg:self-end">
-            <h2 id="visit" className="display text-2xl">On Wyra Road since {LEGAL.since}</h2>
+            <h2 id="visit" className="display text-2xl">On Wyra Road, Khammam</h2>
             <p className="mt-5 max-w-[38ch]">{main.address}</p>
             <p className="mt-4 text-sm text-balance text-steel">{hoursInWords(site.hours)}<br /><OpenNow hours={site.hours} /></p>
             <p className="mt-5 flex flex-wrap gap-3"><a className="btn btn-solid" href={main.mapUrl} target="_blank" rel="noopener">Directions<span className="sr-only"> to {main.name}</span></a><Link className="btn btn-line" href="/contact">Call or write</Link></p>
